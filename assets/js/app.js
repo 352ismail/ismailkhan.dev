@@ -3,7 +3,8 @@
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // set in <head>: follows the OS setting unless the visitor picked Full/Reduced in the theme panel
+  const reduced = document.documentElement.classList.contains("reduce-motion");
   const finePointer = matchMedia("(pointer: fine)").matches;
 
   /* ---------- split hero name into letters ---------- */
@@ -164,8 +165,7 @@
     const sibs = [...el.parentElement.children].filter((c) => c.classList.contains("reveal"));
     const idx = sibs.indexOf(el);
     if (idx > 0) el.style.setProperty("--d", `${Math.min(idx, 6) * 0.08}s`);
-    if (reduced) { el.classList.add("in"); $$("[data-count]", el).forEach((c) => (c.textContent = c.dataset.count)); $$("[data-score]", el).forEach((c) => (c.textContent = c.dataset.score)); }
-    else io.observe(el);
+    io.observe(el);
   });
 
   /* ---------- scroll: progress bar, nav hide, timeline fill, active link ---------- */
@@ -208,14 +208,23 @@
       b.addEventListener("pointerleave", () => (b.style.transform = ""));
     });
 
-    $$(".project").forEach((c) => {
+    // every card tilts gently toward the cursor and a soft glow follows it
+    const TILT = { ".project": 3, ".skill-card": 5, ".stat": 7, ".cred": 3, ".cv-card": 3, ".tl-item": 1.5, ".facts li": 4 };
+    Object.entries(TILT).forEach(([sel, deg]) => $$(sel).forEach((c) => {
+      if (!c.querySelector(":scope > .spot") && sel !== ".project") {
+        const s = document.createElement("span"); s.className = "spot"; s.setAttribute("aria-hidden", "true"); c.prepend(s);
+      }
+      let raf = 0;
       c.addEventListener("pointermove", (e) => {
-        const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-        c.style.setProperty("--mx", `${x}px`); c.style.setProperty("--my", `${y}px`);
-        c.style.transform = `perspective(1000px) rotateX(${(y / r.height - 0.5) * -3}deg) rotateY(${(x / r.width - 0.5) * 3}deg)`;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+          c.style.setProperty("--mx", `${x}px`); c.style.setProperty("--my", `${y}px`);
+          c.style.transform = `perspective(900px) rotateX(${(y / r.height - 0.5) * -deg}deg) rotateY(${(x / r.width - 0.5) * deg}deg) translateY(-3px)`;
+        });
       });
-      c.addEventListener("pointerleave", () => (c.style.transform = ""));
-    });
+      c.addEventListener("pointerleave", () => { cancelAnimationFrame(raf); c.style.transform = ""; });
+    }));
 
     const p = $("[data-tilt]");
     p?.addEventListener("pointermove", (e) => {
@@ -229,10 +238,19 @@
   $$(".filter").forEach((btn) => btn.addEventListener("click", () => {
     $$(".filter").forEach((b) => { b.classList.toggle("active", b === btn); b.setAttribute("aria-selected", b === btn); });
     const f = btn.dataset.filter;
-    $$(".project").forEach((p) => {
-      const show = f === "all" || p.dataset.cat.split(" ").includes(f);
-      p.classList.toggle("hide", !show);
-      if (show) { p.classList.remove("in"); requestAnimationFrame(() => p.classList.add("in")); }
+    const cards = $$(".project");
+    // FLIP: remember where cards were, filter, then glide them from old to new spots
+    const before = new Map(cards.filter((p) => !p.classList.contains("hide")).map((p) => [p, p.getBoundingClientRect()]));
+    cards.forEach((p) => p.classList.toggle("hide", !(f === "all" || p.dataset.cat.split(" ").includes(f))));
+    cards.filter((p) => !p.classList.contains("hide")).forEach((p, i) => {
+      const old = before.get(p), now = p.getBoundingClientRect();
+      if (reduced) return;
+      if (old) {
+        const dx = old.left - now.left, dy = old.top - now.top;
+        if (dx || dy) p.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], { duration: 600, easing: "cubic-bezier(.2,.8,.2,1)" });
+      } else {
+        p.animate([{ opacity: 0, transform: "translateY(24px) scale(.96)" }, { opacity: 1, transform: "none" }], { duration: 550, delay: i * 60, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
+      }
     });
   }));
 
@@ -349,6 +367,7 @@
       });
       if (!res.ok) throw new Error();
       status.className = "form-status ok"; status.textContent = "✓ Message sent — I'll get back to you soon.";
+      sendBtn.classList.remove("flying"); void sendBtn.offsetWidth; sendBtn.classList.add("flying");
       form.reset();
     } catch {
       status.className = "form-status err";
@@ -445,4 +464,146 @@
     }), { rootMargin: "600px 0px" });
     gCards.forEach((c) => gio.observe(c));
   }
+
+  /* =========================================================
+     Interactive micro-animations (light: transform/opacity only)
+     ========================================================= */
+
+  /* ripple from the click point on buttons */
+  document.addEventListener("pointerdown", (e) => {
+    const b = e.target.closest(".btn, .filter, .json-btn, .json-tab, .theme-opt, .reel-btn, .theme-btn, .to-top");
+    if (!b) return;
+    const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2;
+    const s = document.createElement("span");
+    s.className = "ripple";
+    s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+    b.append(s);
+    s.addEventListener("animationend", () => s.remove());
+  });
+
+  /* section labels unscramble when they scroll in */
+  const GLYPHS = "!<>-_/[]{}=+*^?#01";
+  const scramble = (el) => {
+    const final = el.dataset.text || el.textContent;
+    el.dataset.text = final;
+    let frame = 0;
+    const total = 22;
+    const step = () => {
+      const p = frame / total;
+      el.textContent = [...final].map((c, i) => (c === " " || i / final.length < p) ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0]).join("");
+      if (++frame <= total) requestAnimationFrame(step); else el.textContent = final;
+    };
+    step();
+  };
+  if (!reduced) {
+    const sio = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { scramble(e.target); sio.unobserve(e.target); }
+    }), { threshold: 1 });
+    $$(".eyebrow").forEach((el) => sio.observe(el));
+    $$(".eyebrow").forEach((el) => el.addEventListener("pointerenter", () => scramble(el)));
+  }
+
+  /* timeline: the job you're reading lights up */
+  const tio = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("focus", e.isIntersecting)),
+    { rootMargin: "-42% 0px -42% 0px" });
+  $$(".tl-item").forEach((el) => tio.observe(el));
+
+  /* nav: a pill glides to the hovered / current link */
+  const navLinksEl = $("#navLinks");
+  if (navLinksEl && !reduced) {
+    const pill = document.createElement("span");
+    pill.className = "nav-pill"; pill.setAttribute("aria-hidden", "true");
+    navLinksEl.prepend(pill);
+    const moveTo = (a) => {
+      if (!a || innerWidth <= 860) { pill.style.opacity = 0; return; }
+      pill.style.opacity = 1;
+      pill.style.width = `${a.offsetWidth}px`;
+      pill.style.transform = `translateX(${a.offsetLeft}px)`;
+    };
+    const current = () => $(".nav-links a.active");
+    $$(".nav-links a").forEach((a) => a.addEventListener("pointerenter", () => moveTo(a)));
+    navLinksEl.addEventListener("pointerleave", () => moveTo(current()));
+    addEventListener("scroll", () => { if (!navLinksEl.matches(":hover")) moveTo(current()); }, { passive: true });
+    addEventListener("resize", () => moveTo(current()));
+  }
+
+  /* hero: depth parallax + bouncy letters */
+  const heroEl = $("#hero");
+  if (heroEl && finePointer && !reduced) {
+    let hraf = 0;
+    heroEl.addEventListener("pointermove", (e) => {
+      cancelAnimationFrame(hraf);
+      hraf = requestAnimationFrame(() => {
+        const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+        heroEl.style.setProperty("--px", x.toFixed(3));
+        heroEl.style.setProperty("--py", y.toFixed(3));
+      });
+    });
+    heroEl.addEventListener("pointerleave", () => { heroEl.style.setProperty("--px", 0); heroEl.style.setProperty("--py", 0); });
+  }
+  $$(".hero-name .ch").forEach((ch) => ch.addEventListener("pointerenter", () => {
+    if (reduced) return;
+    ch.style.animationDelay = "0s";
+    ch.classList.remove("boing"); void ch.offsetWidth; ch.classList.add("boing");
+  }));
+  $$(".hero-name .ch").forEach((ch) => ch.addEventListener("animationend", (e) => {
+    if (e.animationName === "rise") ch.classList.add("done");
+    if (e.animationName === "boing") ch.classList.remove("boing");
+  }));
+  // fallback in case animationend is skipped (e.g. background tab)
+  setTimeout(() => $$(".hero-name .ch").forEach((ch) => ch.classList.add("done")), 2600);
+
+  /* back-to-top with a progress ring */
+  const toTop = document.createElement("a");
+  toTop.href = "#top"; toTop.className = "to-top"; toTop.setAttribute("aria-label", "Back to top");
+  toTop.innerHTML = '<svg viewBox="0 0 44 44" class="ring" aria-hidden="true"><circle cx="22" cy="22" r="20"/><circle class="prog" cx="22" cy="22" r="20"/></svg><svg viewBox="0 0 24 24" class="arrow" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>';
+  document.body.append(toTop);
+  const ring = $(".prog", toTop), CIRC = 2 * Math.PI * 20;
+  ring.style.strokeDasharray = CIRC;
+  const tick = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? scrollY / max : 0;
+    ring.style.strokeDashoffset = CIRC * (1 - p);
+    toTop.classList.toggle("show", scrollY > 700);
+  };
+  addEventListener("scroll", () => requestAnimationFrame(tick), { passive: true });
+  tick();
+
+  /* skill chips: a tiny wave runs through the card when you enter it */
+  $$(".skill-card").forEach((card) => card.addEventListener("pointerenter", () => {
+    if (reduced) return;
+    $$(".chips span", card).forEach((c, i) => {
+      c.animate([{ transform: "translateY(0)" }, { transform: "translateY(-4px)" }, { transform: "translateY(0)" }],
+        { duration: 420, delay: i * 28, easing: "ease-out" });
+    });
+  }));
+
+  /* social icons spin a little on hover */
+  $$(".socials a").forEach((a) => a.addEventListener("pointerenter", () => {
+    if (reduced) return;
+    $("svg", a)?.animate([{ transform: "rotate(0)" }, { transform: "rotate(-14deg) scale(1.15)" }, { transform: "rotate(10deg)" }, { transform: "rotate(0)" }], { duration: 500, easing: "ease-out" });
+  }));
+
+  /* ---------- motion toggle (Full / Reduced) ---------- */
+  const sysReduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mode = reduced ? "reduced" : "full";
+  $$("[data-motion]").forEach((b) => {
+    b.setAttribute("aria-checked", String(b.dataset.motion === mode));
+    b.addEventListener("click", () => {
+      if (b.dataset.motion === mode) return;
+      try { localStorage.setItem("ik-motion", b.dataset.motion); } catch (e) {}
+      document.documentElement.classList.toggle("reduce-motion", b.dataset.motion === "reduced");
+      sessionStorage.setItem("ik-reopen-theme", "1");
+      setTimeout(() => location.reload(), 180);
+    });
+  });
+  const note = $("#motionNote");
+  if (note) note.hidden = !(sysReduce && reduced);
+  // after a motion switch, reopen the panel so the change feels connected
+  try {
+    if (sessionStorage.getItem("ik-reopen-theme")) {
+      sessionStorage.removeItem("ik-reopen-theme");
+      setTimeout(() => { wrap?.classList.add("open"); tbtn?.setAttribute("aria-expanded", "true"); showToast && toast && ($("span", toast).textContent = reduced ? "Motion · Reduced" : "Motion · Full", toast.classList.add("show"), setTimeout(() => toast.classList.remove("show"), 1600)); }, 400);
+    }
+  } catch (e) {}
 })();

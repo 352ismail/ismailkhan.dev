@@ -31,6 +31,10 @@
       var ok = ["crimson", "light", "ocean", "glass", "emerald", "gold"];
       if (ok.indexOf(t) < 0) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "crimson";
       document.documentElement.setAttribute("data-theme", t);
+      var m = null;
+      try { m = localStorage.getItem("ik-motion"); } catch (e) {}
+      var sysReduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (m === "reduced" || (m !== "full" && sysReduce)) document.documentElement.classList.add("reduce-motion");
     })();
   </script>
 
@@ -83,6 +87,14 @@
           <button class="theme-opt" type="button" data-theme-opt="emerald" style="--d:.18s"><span class="swatch" style="--sw-bg:#050f0b;--sw-fg:#e8f5ee;--sw-ac:#18c98a"></span>Emerald</button>
           <button class="theme-opt" type="button" data-theme-opt="gold" style="--d:.22s"><span class="swatch" style="--sw-bg:#0d0b07;--sw-fg:#f7f1e3;--sw-ac:#f5b420"></span>Gold</button>
         </div>
+        <div class="motion-row">
+          <span>Motion</span>
+          <div class="motion-seg" role="radiogroup" aria-label="Animation level">
+            <button type="button" role="radio" data-motion="full">Full</button>
+            <button type="button" role="radio" data-motion="reduced">Reduced</button>
+          </div>
+        </div>
+        <p class="motion-note" id="motionNote" hidden>Your device asks for reduced motion — switch to Full to see every animation.</p>
       </div>
     </div>
     <a class="btn btn-sm btn-primary nav-cta" href="assets/docs/Ismail_Khan_CV.pdf" download>
