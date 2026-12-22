@@ -376,27 +376,61 @@
     }
   }
 
-  /* ---------- contact form (existing email API) ---------- */
+  /* ---------- contact form → FormSubmit (no backend needed) ----------
+     Messages are posted straight from the browser to formsubmit.co, which
+     emails them to the inbox below. The very first message triggers a one-time
+     "Activate form" email; until it is clicked, messages are held (not lost).
+     After activating, FormSubmit sends a random alias string — put it in
+     FORM_INBOX instead of the address to keep the email out of the page source. */
+  const FORM_INBOX = "352ismailkhan@gmail.com";
+  const FORM_ENDPOINT = `https://formsubmit.co/ajax/${FORM_INBOX}`;
   const form = $("#contactForm"), status = $("#formStatus"), sendBtn = $("#sendBtn");
+  const mailtoFallback = (d) =>
+    `mailto:352ismailkhan@gmail.com?subject=${encodeURIComponent(d.subject || "Hello from your portfolio")}&body=${encodeURIComponent(`${d.message || ""}\n\n— ${d.name || ""} (${d.email || ""})`)}`;
+
   form?.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!form.checkValidity()) { status.className = "form-status err"; status.textContent = "Please fill in every field with a valid email."; return; }
-    const data = Object.fromEntries(new FormData(form));
+    if (!form.checkValidity()) {
+      status.className = "form-status err";
+      status.textContent = "Please fill in every field with a valid email.";
+      form.querySelector(":invalid")?.focus();
+      return;
+    }
+    const d = Object.fromEntries(new FormData(form));
+    if (d._honey) { form.reset(); status.className = "form-status ok"; status.textContent = "✓ Message sent."; return; } // bot
+
     sendBtn.disabled = true; $(".send-label", sendBtn).textContent = "Sending…";
     status.className = "form-status"; status.textContent = "";
     try {
-      const res = await fetch("https://ismailemailapi.runasp.net/api/SendEmail", {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 15000);
+      const res = await fetch(FORM_ENDPOINT, {
         method: "POST",
-        headers: { accept: "*/*", "Content-Type": "application/json", apikey: "ES.IKnBtDcM^vlnGo%lzBGNW^8unTupR4q6s3%+y0HcsDSSs0=" },
-        body: JSON.stringify(data),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: d.name,
+          email: d.email,
+          subject: d.subject,
+          message: d.message,
+          _subject: `Portfolio message: ${d.subject}`,
+          _replyto: d.email,
+          _template: "table",
+          _captcha: "false",
+          _url: location.href,
+        }),
+        signal: ctrl.signal,
       });
-      if (!res.ok) throw new Error();
-      status.className = "form-status ok"; status.textContent = "✓ Message sent — I'll get back to you soon.";
+      clearTimeout(timer);
+      const out = await res.json().catch(() => ({}));
+      const ok = res.ok && out.success !== false && out.success !== "false";
+      if (!ok) throw new Error(out.message || `HTTP ${res.status}`);
+      status.className = "form-status ok";
+      status.textContent = "✓ Message sent — I'll get back to you soon.";
       sendBtn.classList.remove("flying"); void sendBtn.offsetWidth; sendBtn.classList.add("flying");
       form.reset();
-    } catch {
+    } catch (err) {
       status.className = "form-status err";
-      status.innerHTML = 'Couldn\'t send right now. Email me directly at <a href="mailto:352ismailkhan@gmail.com">352ismailkhan@gmail.com</a>.';
+      status.innerHTML = `Couldn't send right now. <a href="${mailtoFallback(d)}">Open it in your email app</a> instead — your message is already filled in.`;
     } finally {
       sendBtn.disabled = false; $(".send-label", sendBtn).textContent = "Send message";
     }

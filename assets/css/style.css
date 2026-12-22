@@ -1052,3 +1052,7 @@ html.reduce-motion .t-card { scale: 1; }
 /* let the 3D knot glow through the contact card */
 .contact-wrap { background: radial-gradient(70% 90% at 100% 100%, rgb(var(--accent-rgb) / .14), transparent 60%), rgb(var(--bg-rgb) / .72); }
 [data-theme="light"] .contact-wrap { background: radial-gradient(70% 90% at 100% 100%, rgb(var(--accent-rgb) / .10), transparent 60%), rgba(255,255,255,.78); }
+
+/* contact form honeypot */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-status a { color: inherit; text-decoration: underline; }
