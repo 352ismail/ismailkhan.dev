@@ -515,7 +515,7 @@
     pill.className = "nav-pill"; pill.setAttribute("aria-hidden", "true");
     navLinksEl.prepend(pill);
     const moveTo = (a) => {
-      if (!a || innerWidth <= 860) { pill.style.opacity = 0; return; }
+      if (!a || innerWidth <= 1000) { pill.style.opacity = 0; return; }
       pill.style.opacity = 1;
       pill.style.width = `${a.offsetWidth}px`;
       pill.style.transform = `translateX(${a.offsetLeft}px)`;
@@ -606,4 +606,171 @@
       setTimeout(() => { wrap?.classList.add("open"); tbtn?.setAttribute("aria-expanded", "true"); showToast && toast && ($("span", toast).textContent = reduced ? "Motion · Reduced" : "Motion · Full", toast.classList.add("show"), setTimeout(() => toast.classList.remove("show"), 1600)); }, 400);
     }
   } catch (e) {}
+
+  /* ---------- section snapping ----------
+     When scrolling stops with two sections cut off, finish the move:
+     next section shows ≥ 30% of the screen → bring it fully in,
+     otherwise settle back on the section you were reading.
+     Long sections still scroll freely; this only acts at boundaries. */
+  (() => {
+    const SNAP_AT = 0.30;
+    const sections = $$("main > section");
+    const navEl = $("#nav");
+    let snapping = false, pointerDown = false, idleT = 0, lastY = scrollY;
+
+    const topFor = (sec) => {
+      const pad = parseFloat(getComputedStyle(sec).paddingTop) || 0;
+      const navBottom = navEl ? navEl.getBoundingClientRect().bottom : 0;
+      const offset = Math.max(0, navBottom + 12 - pad); // keep the heading clear of the floating nav
+      return Math.round(scrollY + sec.getBoundingClientRect().top - offset);
+    };
+
+    let lockT = 0;
+    const settle = () => {
+      // our own glide just came to rest: release the lock instead of snapping again
+      if (snapping) { snapping = false; clearTimeout(lockT); return; }
+      if (pointerDown) return;
+      if (navEl?.classList.contains("open")) return;
+      if (/input|textarea|select/i.test(document.activeElement?.tagName || "")) return;
+      const vh = innerHeight;
+      for (let i = 1; i < sections.length; i++) {
+        const prev = sections[i - 1], sec = sections[i];
+        const r = sec.getBoundingClientRect(), pr = prev.getBoundingClientRect();
+        const boundaryInView = r.top > 2 && r.top < vh - 2;
+        const prevCutOff = pr.top < -2;
+        if (!boundaryInView || !prevCutOff) continue;
+
+        const shown = (vh - r.top) / vh;
+        let target;
+        if (shown >= SNAP_AT) target = topFor(sec);
+        else if (pr.height <= vh) target = topFor(prev);
+        else target = Math.round(scrollY - (vh - r.top)); // end of a long section, next one just below
+
+        const max = document.documentElement.scrollHeight - vh;
+        target = Math.max(0, Math.min(max, target));
+        if (Math.abs(target - scrollY) < 4) return;
+        snapping = true;
+        scrollTo({ top: target, behavior: reduced ? "auto" : "smooth" });
+        clearTimeout(lockT);
+        lockT = setTimeout(() => (snapping = false), 2500); // safety net
+        return;
+      }
+    };
+
+    // "scrolling stopped" = no scroll events for a short moment (works on every browser, incl. iOS Safari)
+    const onIdle = () => { clearTimeout(idleT); idleT = setTimeout(settle, 180); };
+    addEventListener("scroll", () => { if (scrollY !== lastY) { lastY = scrollY; onIdle(); } }, { passive: true });
+    addEventListener("pointerdown", () => (pointerDown = true), { passive: true });
+    addEventListener("pointerup", () => { pointerDown = false; onIdle(); }, { passive: true });
+    addEventListener("pointercancel", () => (pointerDown = false), { passive: true });
+  })();
+
+  /* ---------- testimonials carousel ---------- */
+  (() => {
+    const track = $("#tTrack");
+    if (!track) return;
+    const cards = $$(".t-card", track), dotsEl = $("#tDots"), timer = $("#tTimer");
+    const carousel = track.closest(".t-carousel");
+    const DUR = 6000;
+    let idx = 0, autoT = 0, hovering = false, inView = false;
+
+    const dots = cards.map((_, i) => {
+      const d = document.createElement("button");
+      d.type = "button"; d.className = "t-dot"; d.setAttribute("role", "tab");
+      d.setAttribute("aria-label", `Testimonial ${i + 1}`);
+      d.addEventListener("click", () => go(i, true));
+      dotsEl.append(d);
+      return d;
+    });
+    const perView = () => Math.max(1, Math.round(track.clientWidth / (cards[0].offsetWidth || 1)));
+    const lastStart = () => Math.max(0, cards.length - perView());
+
+    const mark = (i) => {
+      idx = i;
+      cards.forEach((c, k) => c.classList.toggle("current", k === i));
+      dots.forEach((d, k) => d.setAttribute("aria-selected", String(k === i)));
+    };
+    const restartTimer = () => {
+      clearTimeout(autoT);
+      timer.classList.remove("run"); void timer.offsetWidth;
+      if (reduced || !inView) return;
+      timer.style.setProperty("--t-dur", `${DUR}ms`);
+      timer.classList.add("run");
+    };
+    const go = (i, user) => {
+      i = (i + cards.length) % cards.length;
+      mark(i);
+      const target = Math.min(i, lastStart());
+      track.scrollTo({ left: cards[target].offsetLeft - track.offsetLeft - 2, behavior: reduced ? "auto" : "smooth" });
+      restartTimer();
+      if (user) carousel.classList.remove("paused");
+    };
+    timer.addEventListener("animationend", () => { if (!hovering) go(idx + 1); });
+
+    $("#tPrev").addEventListener("click", () => go(idx - 1, true));
+    $("#tNext").addEventListener("click", () => go(idx + 1, true));
+    track.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(idx + 1, true); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(idx - 1, true); }
+    });
+
+    // pause while the visitor is reading
+    const pause = (p) => { hovering = p; carousel.classList.toggle("paused", p); };
+    carousel.addEventListener("pointerenter", () => pause(true));
+    carousel.addEventListener("pointerleave", () => pause(false));
+    carousel.addEventListener("focusin", () => pause(true));
+    carousel.addEventListener("focusout", () => pause(false));
+
+    // click a dimmed card to bring it forward
+    cards.forEach((c, i) => c.addEventListener("click", () => { if (!moved) go(i, true); }));
+
+    // mouse drag (touch uses native swipe)
+    let down = false, startX = 0, startLeft = 0, moved = false;
+    track.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse") return;
+      down = true; moved = false; startX = e.clientX; startLeft = track.scrollLeft;
+    });
+    addEventListener("pointermove", (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 4) { moved = true; track.classList.add("dragging"); }
+      if (moved) track.scrollLeft = startLeft - dx;
+    });
+    addEventListener("pointerup", () => {
+      if (!down) return;
+      down = false;
+      if (!moved) return;
+      track.classList.remove("dragging");
+      const near = cards.reduce((best, c, i) => Math.abs(c.offsetLeft - track.offsetLeft - track.scrollLeft) < Math.abs(cards[best].offsetLeft - track.offsetLeft - track.scrollLeft) ? i : best, 0);
+      go(near, true);
+      setTimeout(() => (moved = false), 0);
+    });
+
+    // after a native swipe, highlight the card that settled in front
+    let swipeT = 0;
+    track.addEventListener("scroll", () => {
+      if (down) return;
+      clearTimeout(swipeT);
+      swipeT = setTimeout(() => {
+        const near = cards.reduce((best, c, i) => Math.abs(c.offsetLeft - track.offsetLeft - track.scrollLeft) < Math.abs(cards[best].offsetLeft - track.offsetLeft - track.scrollLeft) ? i : best, 0);
+        if (Math.min(idx, lastStart()) !== near) { mark(near); restartTimer(); }
+      }, 160);
+    }, { passive: true });
+
+    // only auto-play while the section is on screen
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; restartTimer(); }, { threshold: 0.35 }).observe(carousel);
+    mark(0);
+
+    // card tilt + glow like the other cards
+    if (finePointer && !reduced) cards.forEach((c) => {
+      const s = document.createElement("span"); s.className = "spot"; s.setAttribute("aria-hidden", "true"); c.prepend(s);
+      c.addEventListener("pointermove", (e) => {
+        if (down) return;
+        const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        c.style.setProperty("--mx", `${x}px`); c.style.setProperty("--my", `${y}px`);
+        c.style.transform = `perspective(900px) rotateX(${(y / r.height - 0.5) * -4}deg) rotateY(${(x / r.width - 0.5) * 4}deg)`;
+      });
+      c.addEventListener("pointerleave", () => (c.style.transform = ""));
+    });
+  })();
 })();
