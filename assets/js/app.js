@@ -15,6 +15,30 @@
       .join("");
   });
 
+  /* ---------- split section headings into words ---------- */
+  $$("h2.words").forEach((h) => {
+    let n = 0;
+    const wrap = (node) => {
+      [...node.childNodes].forEach((c) => {
+        if (c.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach((w) => {
+            if (!w) return;
+            if (/^\s+$/.test(w)) { frag.append(w); return; }
+            const sp = document.createElement("span");
+            sp.className = "w"; sp.style.setProperty("--wi", n++); sp.textContent = w;
+            frag.append(sp);
+          });
+          c.replaceWith(frag);
+        } else if (c.nodeType === 1) { c.classList.add("w"); c.style.setProperty("--wi", n++); }
+      });
+    };
+    wrap(h);
+  });
+
+  /* ---------- stagger chips inside skill cards ---------- */
+  $$(".chips").forEach((c) => [...c.children].forEach((ch, i) => ch.style.setProperty("--ci", i)));
+
   /* ---------- typed roles ---------- */
   const typedEl = $("#typed");
   const roles = [
@@ -37,58 +61,6 @@
       setTimeout(tick, wait);
     };
     setTimeout(tick, 2200);
-  }
-
-  /* ---------- live agent terminal ---------- */
-  const term = $("#terminal");
-  const script = [
-    ["d", "$ agents run tender-analysis --tenant acme"],
-    ["k", "▸ planner    ", "split doc into 14 sections"],
-    ["k", "▸ technical  ", "extracting requirements…"],
-    ["k", "▸ financial  ", "pricing & payment terms…"],
-    ["k", "▸ compliance ", "checking mandatory criteria…"],
-    ["y", "◆ retriever  ", "hybrid search → 12 chunks (reranked)"],
-    ["g", "✓ validator  ", "pydantic schema OK"],
-    ["g", "✓ scorer     ", "win probability 0.82 → GO"],
-    ["d", "  trace → langfuse · eval: 9.1/10"],
-    ["d", ""],
-    ["d", "$ agents run factory --board sprint-42"],
-    ["k", "▸ picker     ", "BUG-318 'invoice total rounding'"],
-    ["y", "◆ code-graph ", "AST context: 3 files, 1.2k tokens"],
-    ["k", "▸ coder      ", "patch generated, tests passing"],
-    ["g", "✓ git (MCP)  ", "PR #142 opened for review"],
-    ["d", ""],
-  ];
-  if (term) {
-    const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-    const lines = [];
-    let li = 0, ci = 0;
-    const render = (partial) => {
-      const all = partial ? [...lines, partial] : lines;
-      term.innerHTML = all.slice(-8).join("\n");
-    };
-    const fmt = (l, upto) => {
-      const [cls, a, b = ""] = l;
-      const full = a + b;
-      const shown = full.slice(0, upto);
-      if (cls === "d") return `<span class="d">${esc(shown)}</span>`;
-      const head = shown.slice(0, a.length), tail = shown.slice(a.length);
-      return `<span class="${cls}">${esc(head)}</span>${esc(tail)}`;
-    };
-    if (reduced) { script.slice(0, 8).forEach((l) => lines.push(fmt(l, 999))); render(); }
-    else {
-      const step = () => {
-        const l = script[li];
-        const full = l[1] + (l[2] || "");
-        ci += l[0] === "d" ? 3 : 2;
-        if (ci >= full.length) {
-          lines.push(fmt(l, full.length)); render();
-          li = (li + 1) % script.length; ci = 0;
-          setTimeout(step, full.length ? 380 : 700);
-        } else { render(fmt(l, ci)); setTimeout(step, 18); }
-      };
-      setTimeout(step, 1200);
-    }
   }
 
   /* ---------- hero agent-graph canvas ---------- */
@@ -217,11 +189,6 @@
 
   /* ---------- pointer effects (desktop only) ---------- */
   if (finePointer && !reduced) {
-    const glow = $(".cursor-glow");
-    addEventListener("pointermove", (e) => { glow.style.opacity = 1; glow.style.transform = `translate(${e.clientX - 260}px, ${e.clientY - 260}px)`; }, { passive: true });
-    glow.style.left = glow.style.top = "0"; glow.style.translate = "0 0";
-    glow.style.transform = "translate(-999px,-999px)";
-
     $$(".magnetic").forEach((b) => {
       b.addEventListener("pointermove", (e) => {
         const r = b.getBoundingClientRect();
@@ -257,29 +224,6 @@
       if (show) { p.classList.remove("in"); requestAnimationFrame(() => p.classList.add("in")); }
     });
   }));
-
-  /* ---------- live GitHub repos ---------- */
-  const gh = $("#ghList");
-  if (gh) {
-    const LANG = { "C#": "#178600", Python: "#3572A5", JavaScript: "#f1e05a", HTML: "#e34c26", TypeScript: "#3178c6", CSS: "#563d7c" };
-    const ago = (d) => {
-      const s = (Date.now() - new Date(d)) / 1000, u = [[31536000, "y"], [2592000, "mo"], [86400, "d"], [3600, "h"], [60, "m"]];
-      for (const [n, l] of u) if (s >= n) return `${Math.floor(s / n)}${l} ago`;
-      return "just now";
-    };
-    fetch("https://api.github.com/users/352ismail/repos?sort=pushed&per_page=12")
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((repos) => {
-        const list = repos.filter((r) => !r.fork && r.name !== "352ismail").slice(0, 6);
-        if (!list.length) throw 0;
-        gh.innerHTML = list.map((r) => `
-          <a class="gh-repo" href="${r.html_url}" target="_blank" rel="noopener">
-            <strong>${r.name}</strong>
-            <small>${r.language ? `<b><span style="color:${LANG[r.language] || "#999"}">●</span> ${r.language}</b>` : ""}<span>★ ${r.stargazers_count}</span><span>${ago(r.pushed_at)}</span></small>
-          </a>`).join("");
-      })
-      .catch(() => { gh.innerHTML = `<p class="muted">Browse all repositories on <a class="accent" href="https://github.com/352ismail" target="_blank" rel="noopener">GitHub ↗</a></p>`; });
-  }
 
   /* ---------- JSON CV viewer ---------- */
   const tree = $("#jsonTree"), raw = $("#jsonRaw");
@@ -342,21 +286,41 @@
     }));
   }
 
-  /* ---------- local Islamabad clock ---------- */
-  const clock = $("#localTime");
-  const tickClock = () => {
-    if (clock) clock.textContent = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }).format(new Date());
-  };
-  tickClock(); setInterval(tickClock, 30000);
   const yr = $("#year"); if (yr) yr.textContent = new Date().getFullYear();
 
-  /* ---------- showreel modal ---------- */
-  const modal = $("#reelModal"), video = $("#reelVideo");
-  const openReel = () => { modal.hidden = false; document.body.style.overflow = "hidden"; video.play().catch(() => {}); };
-  const closeReel = () => { modal.hidden = true; document.body.style.overflow = ""; video.pause(); };
-  $("#reelBtn")?.addEventListener("click", openReel);
-  $$("[data-close]", modal).forEach((el) => el.addEventListener("click", closeReel));
-  addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) closeReel(); });
+  /* ---------- looping showreel ---------- */
+  const video = $("#reelVideo"), frame = $("#reelFrame");
+  if (video && frame) {
+    const soundBtn = $("#reelSound"), bar = $("#reelProgress");
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    }, { threshold: 0.25 }).observe(frame);
+    video.addEventListener("timeupdate", () => {
+      if (video.duration) bar.style.transform = `scaleX(${video.currentTime / video.duration})`;
+    });
+    soundBtn.addEventListener("click", () => {
+      video.muted = !video.muted;
+      if (!video.muted) video.play().catch(() => {});
+      soundBtn.setAttribute("aria-pressed", String(!video.muted));
+      soundBtn.classList.toggle("on", !video.muted);
+      $("span", soundBtn).textContent = video.muted ? "Sound off" : "Sound on";
+    });
+    $("#reelFull").addEventListener("click", () => {
+      if (video.requestFullscreen) video.requestFullscreen();
+      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    });
+    // scroll-linked zoom: the frame grows into place as you scroll to it
+    if (!reduced) {
+      const zoom = () => {
+        const r = frame.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.8)));
+        frame.style.setProperty("--reel-p", p.toFixed(3));
+      };
+      addEventListener("scroll", () => requestAnimationFrame(zoom), { passive: true });
+      zoom();
+    }
+  }
 
   /* ---------- contact form (existing email API) ---------- */
   const form = $("#contactForm"), status = $("#formStatus"), sendBtn = $("#sendBtn");

@@ -39,14 +39,13 @@
   </script>
 </head>
 <body>
-  <div class="cursor-glow" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"></div>
 
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
     <a href="#top" class="nav-logo" aria-label="Ismail Khan — home">
-      <span class="logo-mark">IK</span>
-      <span class="logo-text">ismail<span class="accent">.dev</span></span>
+      <img class="logo-img" src="assets/img/logo.png" alt="" width="40" height="40">
+      <span class="logo-text">Ismail Khan</span>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Primary">
       <a href="#about">About</a>
@@ -90,14 +89,13 @@
               Download CV
             </a>
             <a class="btn btn-ghost magnetic" href="#projects">See my work</a>
-            <button class="btn btn-ghost magnetic" id="reelBtn" type="button">
+            <a class="btn btn-ghost magnetic" href="#showreel">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg>
               Watch showreel
-            </button>
+            </a>
           </div>
           <div class="hero-meta reveal">
             <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Islamabad, PK</span>
-            <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> <span id="localTime">--:--</span> local</span>
             <span class="socials">
               <a href="https://github.com/352ismail" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
               <a href="https://www.linkedin.com/in/ismail-khan-244174208" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3zm7 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6v5.4h-4v-4.8c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5v4.9h-4z"/></svg></a>
@@ -118,33 +116,42 @@
             <span class="orbit-chip c5">FastAPI</span>
           </div>
 
-          <div class="terminal" aria-label="Animated agent run log">
-            <div class="terminal-bar">
-              <span></span><span></span><span></span>
-              <em>agent-run.log</em>
-              <b class="live-dot">LIVE</b>
-            </div>
-            <pre class="terminal-body" id="terminal"></pre>
-          </div>
         </div>
       </div>
-      <a href="#about" class="scroll-cue" aria-label="Scroll to about"><span></span></a>
     </section>
 
-    <!-- ============ MARQUEE ============ -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>LangGraph</span><i>✦</i><span>LangChain</span><i>✦</i><span>CrewAI</span><i>✦</i><span>AutoGen</span><i>✦</i><span>MCP</span><i>✦</i><span>RAG · Hybrid Search</span><i>✦</i><span>Qdrant</span><i>✦</i><span>pgvector</span><i>✦</i><span>QLoRA</span><i>✦</i><span>Langfuse</span><i>✦</i><span>FastAPI</span><i>✦</i><span>ASP.NET Core</span><i>✦</i><span>EF Core</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>RabbitMQ</span><i>✦</i><span>gRPC</span><i>✦</i><span>Docker</span><i>✦</i><span>Kubernetes</span><i>✦</i>
-        <span>LangGraph</span><i>✦</i><span>LangChain</span><i>✦</i><span>CrewAI</span><i>✦</i><span>AutoGen</span><i>✦</i><span>MCP</span><i>✦</i><span>RAG · Hybrid Search</span><i>✦</i><span>Qdrant</span><i>✦</i><span>pgvector</span><i>✦</i><span>QLoRA</span><i>✦</i><span>Langfuse</span><i>✦</i><span>FastAPI</span><i>✦</i><span>ASP.NET Core</span><i>✦</i><span>EF Core</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>RabbitMQ</span><i>✦</i><span>gRPC</span><i>✦</i><span>Docker</span><i>✦</i><span>Kubernetes</span><i>✦</i>
+    <!-- ============ SHOWREEL ============ -->
+    <section class="reel-section" id="showreel">
+      <div class="container">
+        <div class="section-head reel-head reveal">
+          <span class="eyebrow">Showreel</span>
+          <h2 class="words">41 seconds of what I <em>build</em>.</h2>
+        </div>
+        <div class="reel-frame" id="reelFrame">
+          <video id="reelVideo" src="assets/video/showreel.mp4" poster="assets/video/showreel-poster.jpg" muted loop playsinline preload="metadata" aria-label="Ismail Khan showreel"></video>
+          <div class="reel-ui">
+            <span class="reel-live"><span class="pulse"></span> Playing on loop</span>
+            <div class="reel-btns">
+              <button class="reel-btn" id="reelSound" type="button" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="sound-on" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/><path class="sound-off" d="m16 9 5 6m0-6-5 6"/></svg>
+                <span>Sound off</span>
+              </button>
+              <button class="reel-btn" id="reelFull" type="button" aria-label="Play full screen">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="reel-progress"><span id="reelProgress"></span></div>
+        </div>
       </div>
-    </div>
+    </section>
 
     <!-- ============ ABOUT ============ -->
     <section class="section" id="about">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">01 — About</span>
-          <h2>From desktop apps to <em>autonomous agents</em>.</h2>
+          <h2 class="words">From desktop apps to <em>autonomous agents</em>.</h2>
         </div>
         <div class="about-grid">
           <div class="about-text reveal">
@@ -181,7 +188,7 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">02 — Experience</span>
-          <h2>Where I've been <em>building</em>.</h2>
+          <h2 class="words">Where I've been <em>building</em>.</h2>
         </div>
 
         <ol class="timeline" id="timeline">
@@ -259,7 +266,7 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">03 — Selected work</span>
-          <h2>Things I've <em>shipped</em>.</h2>
+          <h2 class="words">Things I've <em>shipped</em>.</h2>
           <div class="filters" role="tablist" aria-label="Filter projects">
             <button class="filter active" data-filter="all" role="tab" aria-selected="true">All</button>
             <button class="filter" data-filter="ai" role="tab" aria-selected="false">Agentic AI</button>
@@ -389,14 +396,6 @@
           </article>
         </div>
 
-        <div class="gh-live reveal">
-          <div class="gh-head">
-            <span class="pulse"></span>
-            <h3>Live from GitHub</h3>
-            <a href="https://github.com/352ismail" target="_blank" rel="noopener">@352ismail ↗</a>
-          </div>
-          <div class="gh-list" id="ghList"><p class="muted">Loading recent repositories…</p></div>
-        </div>
       </div>
     </section>
 
@@ -405,7 +404,7 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">04 — Toolbox</span>
-          <h2>The <em>stack</em> I reach for.</h2>
+          <h2 class="words">The <em>stack</em> I reach for.</h2>
         </div>
         <div class="skills">
           <div class="skill-card reveal">
@@ -449,7 +448,7 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">05 — Résumé</span>
-          <h2>Take the <em>full story</em> with you.</h2>
+          <h2 class="words">Take the <em>full story</em> with you.</h2>
         </div>
         <div class="cv-grid">
           <div class="cv-card reveal">
@@ -529,7 +528,7 @@
         <div class="contact-wrap reveal">
           <div class="contact-copy">
             <span class="eyebrow">06 — Contact</span>
-            <h2>Let's build something <em>intelligent</em>.</h2>
+            <h2 class="words">Let's build something <em>intelligent</em>.</h2>
             <p class="muted">Hiring for AI or backend engineering, or have an agent idea that needs shipping? My inbox is open.</p>
             <ul class="contact-list">
               <li><span>Email</span><a href="mailto:352ismailkhan@gmail.com">352ismailkhan@gmail.com</a></li>
@@ -560,15 +559,6 @@
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>
-
-  <!-- ============ SHOWREEL MODAL ============ -->
-  <div class="modal" id="reelModal" role="dialog" aria-modal="true" aria-label="Showreel" hidden>
-    <div class="modal-backdrop" data-close></div>
-    <div class="modal-box">
-      <button class="modal-close" data-close aria-label="Close showreel">✕</button>
-      <video id="reelVideo" src="assets/video/showreel.mp4" poster="assets/video/showreel-poster.jpg" controls playsinline preload="none"></video>
-    </div>
-  </div>
 
   <script src="assets/js/app.js" defer></script>
 </body>
