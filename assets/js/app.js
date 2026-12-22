@@ -65,6 +65,17 @@
 
   /* ---------- hero agent-graph canvas ---------- */
   const cv = $("#agentGraph");
+    // canvas colours follow the active theme
+    const C = { fg: "255 255 255", ac: "255 59 71", line: 0.09, node: 0.35 };
+    const readColors = () => {
+      const cs = getComputedStyle(document.documentElement);
+      C.fg = cs.getPropertyValue("--fg-rgb").trim() || C.fg;
+      C.ac = cs.getPropertyValue("--accent-rgb").trim() || C.ac;
+      const light = document.documentElement.dataset.theme === "light";
+      C.line = light ? 0.14 : 0.09; C.node = light ? 0.4 : 0.35;
+    };
+    readColors();
+    document.addEventListener("themechange", readColors);
   if (cv && !reduced) {
     const ctx = cv.getContext("2d");
     let W, H, dpr, nodes = [], packets = [], mouse = { x: -999, y: -999 }, visible = true;
@@ -95,7 +106,7 @@
           const a = nodes[i], b = nodes[j];
           const d = Math.hypot(a.x - b.x, a.y - b.y);
           if (d < LINK) {
-            ctx.strokeStyle = `rgba(255,255,255,${(1 - d / LINK) * 0.09})`;
+            ctx.strokeStyle = `rgb(${C.fg} / ${(1 - d / LINK) * C.line})`;
             ctx.lineWidth = 1;
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
             if (packets.length < 26 && Math.random() < 0.0009) packets.push({ a, b, t: 0 });
@@ -107,14 +118,14 @@
         if (p.t >= 1 || Math.hypot(p.a.x - p.b.x, p.a.y - p.b.y) > LINK) return false;
         const x = p.a.x + (p.b.x - p.a.x) * p.t, y = p.a.y + (p.b.y - p.a.y) * p.t;
         const g = ctx.createRadialGradient(x, y, 0, x, y, 8);
-        g.addColorStop(0, "rgba(255,80,90,.9)"); g.addColorStop(1, "rgba(255,59,71,0)");
+        g.addColorStop(0, `rgb(${C.ac} / .9)`); g.addColorStop(1, `rgb(${C.ac} / 0)`);
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.fill();
         return true;
       });
       for (const n of nodes) {
-        ctx.fillStyle = n.hub ? "rgba(255,59,71,.85)" : "rgba(255,255,255,.35)";
+        ctx.fillStyle = n.hub ? `rgb(${C.ac} / .85)` : `rgb(${C.fg} / ${C.node})`;
         ctx.beginPath(); ctx.arc(n.x, n.y, n.hub ? n.r + 1.5 : n.r, 0, Math.PI * 2); ctx.fill();
-        if (n.hub) { ctx.strokeStyle = "rgba(255,59,71,.25)"; ctx.beginPath(); ctx.arc(n.x, n.y, n.r + 6, 0, Math.PI * 2); ctx.stroke(); }
+        if (n.hub) { ctx.strokeStyle = `rgb(${C.ac} / .25)`; ctx.beginPath(); ctx.arc(n.x, n.y, n.r + 6, 0, Math.PI * 2); ctx.stroke(); }
       }
       requestAnimationFrame(frame);
     };
@@ -346,4 +357,92 @@
       sendBtn.disabled = false; $(".send-label", sendBtn).textContent = "Send message";
     }
   });
+
+  /* ---------- runtime theme switcher ---------- */
+  const THEMES = { crimson: "Crimson", light: "Light", ocean: "Ocean", glass: "Glass", emerald: "Emerald", gold: "Gold" };
+  const ORDER = Object.keys(THEMES);
+  const root = document.documentElement;
+  const wrap = $("#themeWrap"), tbtn = $("#themeBtn"), toast = $("#themeToast");
+  const metaTheme = $('meta[name="theme-color"]');
+  let toastT;
+
+  const markActive = (t) => {
+    $$(".theme-opt").forEach((o) => o.setAttribute("aria-pressed", String(o.dataset.themeOpt === t)));
+  };
+  const commit = (t) => {
+    root.setAttribute("data-theme", t);
+    try { localStorage.setItem("ik-theme", t); } catch (e) {}
+    markActive(t);
+    if (metaTheme) metaTheme.setAttribute("content", getComputedStyle(root).getPropertyValue("--bg").trim());
+    document.dispatchEvent(new CustomEvent("themechange", { detail: t }));
+  };
+  const showToast = (t) => {
+    if (!toast) return;
+    $("span", toast).textContent = `Theme · ${THEMES[t]}`;
+    toast.classList.add("show");
+    clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove("show"), 1600);
+  };
+  const setTheme = (t, x = innerWidth - 60, y = 36) => {
+    if (!THEMES[t] || t === root.dataset.theme) return;
+    if (!document.startViewTransition || reduced) {
+      root.classList.add("theme-fade");
+      commit(t);
+      setTimeout(() => root.classList.remove("theme-fade"), 550);
+    } else {
+      const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      const vt = document.startViewTransition(() => commit(t));
+      vt.ready.then(() => {
+        root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+          { duration: 750, easing: "cubic-bezier(.65,0,.35,1)", pseudoElement: "::view-transition-new(root)" }
+        );
+      }).catch(() => {});
+    }
+    showToast(t);
+  };
+
+  markActive(root.dataset.theme);
+  const openPanel = (open) => {
+    wrap.classList.toggle("open", open);
+    tbtn.setAttribute("aria-expanded", String(open));
+  };
+  tbtn?.addEventListener("click", (e) => { e.stopPropagation(); openPanel(!wrap.classList.contains("open")); });
+  $$(".theme-opt").forEach((o) => o.addEventListener("click", (e) => {
+    const r = o.getBoundingClientRect();
+    setTheme(o.dataset.themeOpt, e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2);
+  }));
+  document.addEventListener("click", (e) => { if (wrap && !wrap.contains(e.target)) openPanel(false); });
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape") openPanel(false);
+    const typing = /input|textarea|select/i.test(document.activeElement?.tagName || "") || document.activeElement?.isContentEditable;
+    if (!typing && !e.metaKey && !e.ctrlKey && !e.altKey && (e.key === "t" || e.key === "T")) {
+      const next = ORDER[(ORDER.indexOf(root.dataset.theme) + 1) % ORDER.length];
+      const b = tbtn.getBoundingClientRect();
+      setTheme(next, b.left + b.width / 2, b.top + b.height / 2);
+    }
+  });
+  // follow the OS theme live, but only if the visitor never picked one
+  matchMedia("(prefers-color-scheme: light)").addEventListener?.("change", (e) => {
+    let saved = null; try { saved = localStorage.getItem("ik-theme"); } catch (err) {}
+    if (!saved) commit(e.matches ? "light" : "crimson");
+  });
+
+  /* ---------- gallery: lazy Facebook embeds, scaled to fit ---------- */
+  const gCards = $$(".g-card");
+  if (gCards.length) {
+    const fit = () => gCards.forEach((c) => c.style.setProperty("--s", Math.min(1, c.clientWidth / 500).toFixed(4)));
+    fit();
+    addEventListener("resize", () => { clearTimeout(fit.t); fit.t = setTimeout(fit, 120); });
+    const load = (c) => {
+      const f = $("iframe", c);
+      if (!f || f.src) return;
+      f.addEventListener("load", () => c.classList.add("loaded"), { once: true });
+      f.src = f.dataset.src;
+      setTimeout(() => c.classList.add("loaded"), 8000); // never leave the shimmer forever
+    };
+    const gio = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { load(e.target); gio.unobserve(e.target); }
+    }), { rootMargin: "600px 0px" });
+    gCards.forEach((c) => gio.observe(c));
+  }
 })();
