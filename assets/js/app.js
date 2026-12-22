@@ -1,6 +1,7 @@
 /* ismail.dev — makes the page feel alive */
 (() => {
   "use strict";
+  const SCRIPT_URL = document.currentScript?.src || location.href;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   // set in <head>: follows the OS setting unless the visitor picked Full/Reduced in the theme panel
@@ -78,63 +79,86 @@
     readColors();
     document.addEventListener("themechange", readColors);
   if (cv && !reduced) {
-    const ctx = cv.getContext("2d");
-    let W, H, dpr, nodes = [], packets = [], mouse = { x: -999, y: -999 }, visible = true;
-    const N = () => Math.min(70, Math.floor((W * H) / 22000));
+    // perf: ≤42 nodes, ≤1.5x DPR, 30fps cap, batched line strokes, fully stopped when off-screen / tab hidden
+    const ctx = cv.getContext("2d", { alpha: true });
+    let W, H, nodes = [], packets = [], mouse = { x: -999, y: -999 }, inView = true, raf = 0, last = 0;
+    const LINK = 140, LINK2 = LINK * LINK, BUCKETS = 4, FRAME_MS = 1000 / 30;
     const resize = () => {
-      dpr = Math.min(devicePixelRatio || 1, 2);
+      const dpr = Math.min(devicePixelRatio || 1, 1.5);
       W = cv.clientWidth; H = cv.clientHeight;
-      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      nodes = Array.from({ length: N() }, () => ({
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.max(14, Math.min(42, Math.floor((W * H) / 30000)));
+      nodes = Array.from({ length: n }, () => ({
         x: Math.random() * W, y: Math.random() * H,
-        vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
+        vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5,
         r: Math.random() * 1.6 + 0.8, hub: Math.random() < 0.12,
       }));
+      packets = [];
     };
-    const LINK = 150;
-    const frame = () => {
-      if (!visible) return requestAnimationFrame(frame);
+    const paths = Array.from({ length: BUCKETS }, () => []);
+    const draw = (t) => {
+      raf = 0;
+      if (!inView || document.hidden) return;
+      raf = requestAnimationFrame(draw);
+      if (t - last < FRAME_MS) return;
+      last = t;
       ctx.clearRect(0, 0, W, H);
       for (const n of nodes) {
         n.x += n.vx; n.y += n.vy;
         if (n.x < 0 || n.x > W) n.vx *= -1;
         if (n.y < 0 || n.y > H) n.vy *= -1;
-        const dx = n.x - mouse.x, dy = n.y - mouse.y, d = Math.hypot(dx, dy);
-        if (d < 120) { n.x += dx / d * 0.6; n.y += dy / d * 0.6; }
+        const dx = n.x - mouse.x, dy = n.y - mouse.y, d2 = dx * dx + dy * dy;
+        if (d2 < 14400) { const d = Math.sqrt(d2) || 1; n.x += dx / d * 1.2; n.y += dy / d * 1.2; }
       }
+      for (const b of paths) b.length = 0;
       for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
         for (let j = i + 1; j < nodes.length; j++) {
-          const a = nodes[i], b = nodes[j];
-          const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < LINK) {
-            ctx.strokeStyle = `rgb(${C.fg} / ${(1 - d / LINK) * C.line})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-            if (packets.length < 26 && Math.random() < 0.0009) packets.push({ a, b, t: 0 });
+          const b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+          if (d2 < LINK2) {
+            const k = Math.min(BUCKETS - 1, Math.floor((d2 / LINK2) * BUCKETS));
+            paths[k].push(a.x, a.y, b.x, b.y);
+            if (packets.length < 14 && Math.random() < 0.0015) packets.push({ a, b, t: 0 });
           }
         }
       }
+      ctx.lineWidth = 1;
+      for (let k = 0; k < BUCKETS; k++) {
+        const seg = paths[k];
+        if (!seg.length) continue;
+        ctx.strokeStyle = `rgb(${C.fg} / ${((1 - (k + 0.5) / BUCKETS) * C.line).toFixed(3)})`;
+        ctx.beginPath();
+        for (let q = 0; q < seg.length; q += 4) { ctx.moveTo(seg[q], seg[q + 1]); ctx.lineTo(seg[q + 2], seg[q + 3]); }
+        ctx.stroke();
+      }
+      ctx.fillStyle = `rgb(${C.ac} / .9)`;
       packets = packets.filter((p) => {
-        p.t += 0.012;
-        if (p.t >= 1 || Math.hypot(p.a.x - p.b.x, p.a.y - p.b.y) > LINK) return false;
-        const x = p.a.x + (p.b.x - p.a.x) * p.t, y = p.a.y + (p.b.y - p.a.y) * p.t;
-        const g = ctx.createRadialGradient(x, y, 0, x, y, 8);
-        g.addColorStop(0, `rgb(${C.ac} / .9)`); g.addColorStop(1, `rgb(${C.ac} / 0)`);
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.fill();
+        p.t += 0.024;
+        const dx = p.a.x - p.b.x, dy = p.a.y - p.b.y;
+        if (p.t >= 1 || dx * dx + dy * dy > LINK2) return false;
+        const x = p.a.x - dx * p.t, y = p.a.y - dy * p.t;
+        ctx.globalAlpha = 0.25; ctx.beginPath(); ctx.arc(x, y, 6, 0, 6.2832); ctx.fill();
+        ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(x, y, 2.4, 0, 6.2832); ctx.fill();
         return true;
       });
-      for (const n of nodes) {
-        ctx.fillStyle = n.hub ? `rgb(${C.ac} / .85)` : `rgb(${C.fg} / ${C.node})`;
-        ctx.beginPath(); ctx.arc(n.x, n.y, n.hub ? n.r + 1.5 : n.r, 0, Math.PI * 2); ctx.fill();
-        if (n.hub) { ctx.strokeStyle = `rgb(${C.ac} / .25)`; ctx.beginPath(); ctx.arc(n.x, n.y, n.r + 6, 0, Math.PI * 2); ctx.stroke(); }
-      }
-      requestAnimationFrame(frame);
+      ctx.fillStyle = `rgb(${C.fg} / ${C.node})`;
+      ctx.beginPath();
+      for (const n of nodes) if (!n.hub) { ctx.moveTo(n.x + n.r, n.y); ctx.arc(n.x, n.y, n.r, 0, 6.2832); }
+      ctx.fill();
+      ctx.fillStyle = `rgb(${C.ac} / .85)`;
+      ctx.beginPath();
+      for (const n of nodes) if (n.hub) { ctx.moveTo(n.x + n.r + 1.5, n.y); ctx.arc(n.x, n.y, n.r + 1.5, 0, 6.2832); }
+      ctx.fill();
     };
-    resize(); frame();
+    const start = () => { if (!raf && inView && !document.hidden) raf = requestAnimationFrame(draw); };
+    resize(); start();
     addEventListener("resize", () => { clearTimeout(resize.t); resize.t = setTimeout(resize, 200); });
-    cv.parentElement.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; });
-    cv.parentElement.addEventListener("pointerleave", () => (mouse = { x: -999, y: -999 }));
-    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(cv);
+    const host = cv.parentElement;
+    host.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; }, { passive: true });
+    host.addEventListener("pointerleave", () => { mouse.x = mouse.y = -999; });
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; start(); }).observe(cv);
+    document.addEventListener("scene3d-ready", () => { inView = false; cv.style.display = "none"; });
+    document.addEventListener("visibilitychange", start);
   }
 
   /* ---------- reveal on scroll + counters ---------- */
@@ -346,7 +370,8 @@
         const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.8)));
         frame.style.setProperty("--reel-p", p.toFixed(3));
       };
-      addEventListener("scroll", () => requestAnimationFrame(zoom), { passive: true });
+      let zq = 0;
+      addEventListener("scroll", () => { if (!zq) zq = requestAnimationFrame(() => { zq = 0; zoom(); }); }, { passive: true });
       zoom();
     }
   }
@@ -461,7 +486,7 @@
     };
     const gio = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) { load(e.target); gio.unobserve(e.target); }
-    }), { rootMargin: "600px 0px" });
+    }), { rootMargin: "300px 0px" });
     gCards.forEach((c) => gio.observe(c));
   }
 
@@ -523,7 +548,8 @@
     const current = () => $(".nav-links a.active");
     $$(".nav-links a").forEach((a) => a.addEventListener("pointerenter", () => moveTo(a)));
     navLinksEl.addEventListener("pointerleave", () => moveTo(current()));
-    addEventListener("scroll", () => { if (!navLinksEl.matches(":hover")) moveTo(current()); }, { passive: true });
+    let pq = 0;
+    addEventListener("scroll", () => { if (!pq) pq = requestAnimationFrame(() => { pq = 0; if (!navLinksEl.matches(":hover")) moveTo(current()); }); }, { passive: true });
     addEventListener("resize", () => moveTo(current()));
   }
 
@@ -566,7 +592,8 @@
     ring.style.strokeDashoffset = CIRC * (1 - p);
     toTop.classList.toggle("show", scrollY > 700);
   };
-  addEventListener("scroll", () => requestAnimationFrame(tick), { passive: true });
+  let tq = 0;
+  addEventListener("scroll", () => { if (!tq) tq = requestAnimationFrame(() => { tq = 0; tick(); }); }, { passive: true });
   tick();
 
   /* skill chips: a tiny wave runs through the card when you enter it */
@@ -608,56 +635,62 @@
   } catch (e) {}
 
   /* ---------- section snapping ----------
-     When scrolling stops with two sections cut off, finish the move:
-     next section shows ≥ 30% of the screen → bring it fully in,
-     otherwise settle back on the section you were reading.
-     Long sections still scroll freely; this only acts at boundaries. */
+     When scrolling stops and a section is at least 80% visible but cut
+     off, finish the move so the whole section is on screen.
+     Below 80% the scroll position is left exactly where it is.
+     (For sections taller than the screen, "80% visible" means it fills
+     80% of the screen; the glide then lines up its nearer edge.) */
   (() => {
-    const SNAP_AT = 0.30;
+    const SNAP_AT = 0.80;
     const sections = $$("main > section");
     const navEl = $("#nav");
-    let snapping = false, pointerDown = false, idleT = 0, lastY = scrollY;
+    let snapping = false, pointerDown = false, idleT = 0, lockT = 0, lastY = scrollY;
 
-    const topFor = (sec) => {
+    const navClear = (sec) => {
       const pad = parseFloat(getComputedStyle(sec).paddingTop) || 0;
-      const navBottom = navEl ? navEl.getBoundingClientRect().bottom : 0;
-      const offset = Math.max(0, navBottom + 12 - pad); // keep the heading clear of the floating nav
-      return Math.round(scrollY + sec.getBoundingClientRect().top - offset);
+      const navBottom = navEl ? Math.max(0, navEl.getBoundingClientRect().bottom) : 0;
+      return Math.max(0, navBottom + 12 - pad); // keep the heading clear of the floating nav
     };
 
-    let lockT = 0;
     const settle = () => {
-      // our own glide just came to rest: release the lock instead of snapping again
-      if (snapping) { snapping = false; clearTimeout(lockT); return; }
-      if (pointerDown) return;
-      if (navEl?.classList.contains("open")) return;
+      if (snapping) { snapping = false; clearTimeout(lockT); return; } // our own glide just ended
+      if (pointerDown || navEl?.classList.contains("open")) return;
       if (/input|textarea|select/i.test(document.activeElement?.tagName || "")) return;
       const vh = innerHeight;
-      for (let i = 1; i < sections.length; i++) {
-        const prev = sections[i - 1], sec = sections[i];
-        const r = sec.getBoundingClientRect(), pr = prev.getBoundingClientRect();
-        const boundaryInView = r.top > 2 && r.top < vh - 2;
-        const prevCutOff = pr.top < -2;
-        if (!boundaryInView || !prevCutOff) continue;
-
-        const shown = (vh - r.top) / vh;
-        let target;
-        if (shown >= SNAP_AT) target = topFor(sec);
-        else if (pr.height <= vh) target = topFor(prev);
-        else target = Math.round(scrollY - (vh - r.top)); // end of a long section, next one just below
-
-        const max = document.documentElement.scrollHeight - vh;
-        target = Math.max(0, Math.min(max, target));
-        if (Math.abs(target - scrollY) < 4) return;
-        snapping = true;
-        scrollTo({ top: target, behavior: reduced ? "auto" : "smooth" });
-        clearTimeout(lockT);
-        lockT = setTimeout(() => (snapping = false), 2500); // safety net
-        return;
+      let best = null;
+      for (const sec of sections) {
+        const r = sec.getBoundingClientRect();
+        if (r.bottom <= 0 || r.top >= vh) continue;               // off screen
+        const cutTop = r.top < -2, cutBottom = r.bottom > vh + 2;
+        if (!cutTop && !cutBottom) continue;                       // already fully visible
+        const visible = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+        const frac = visible / Math.min(r.height, vh);
+        if (frac < SNAP_AT || frac > 0.995) continue;
+        if (!best || frac > best.frac) best = { sec, r, frac, cutTop, cutBottom };
       }
+      if (!best) return;
+      const { sec, r, cutTop } = best;
+      let target;
+      if (r.height <= vh) {
+        // short section: bring all of it in (top-aligned, below the nav)
+        target = scrollY + r.top - navClear(sec);
+      } else if (cutTop && r.bottom <= vh) {
+        // tall section, we're at its end: line up its bottom edge
+        target = scrollY + (r.bottom - vh);
+      } else {
+        // tall section entering from below: line up its top
+        target = scrollY + r.top - navClear(sec);
+      }
+      const max = document.documentElement.scrollHeight - vh;
+      target = Math.round(Math.max(0, Math.min(max, target)));
+      if (Math.abs(target - scrollY) < 4) return;
+      snapping = true;
+      scrollTo({ top: target, behavior: reduced ? "auto" : "smooth" });
+      clearTimeout(lockT);
+      lockT = setTimeout(() => (snapping = false), 2500); // safety net
     };
 
-    // "scrolling stopped" = no scroll events for a short moment (works on every browser, incl. iOS Safari)
+    // "scrolling stopped" = no scroll events for a short moment (works everywhere, incl. iOS Safari)
     const onIdle = () => { clearTimeout(idleT); idleT = setTimeout(settle, 180); };
     addEventListener("scroll", () => { if (scrollY !== lastY) { lastY = scrollY; onIdle(); } }, { passive: true });
     addEventListener("pointerdown", () => (pointerDown = true), { passive: true });
@@ -772,5 +805,25 @@
       });
       c.addEventListener("pointerleave", () => (c.style.transform = ""));
     });
+  })();
+
+  /* ---------- perf: pause looping CSS animations in off-screen sections ---------- */
+  const offIO = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("offscreen", !e.isIntersecting)),
+    { rootMargin: "100px 0px" });
+  $$("main > section").forEach((sec) => offIO.observe(sec));
+
+  /* ---------- three.js scroll scene (loaded after the page is ready) ---------- */
+  (() => {
+    const canvas = $("#scene3d");
+    if (!canvas) return;
+    const saveData = navigator.connection?.saveData;
+    let gl = null;
+    try { gl = document.createElement("canvas").getContext("webgl2") || document.createElement("canvas").getContext("webgl"); } catch (e) {}
+    if (!gl || saveData || /[?&]no3d(&|$)/.test(location.search)) { canvas.remove(); return; }
+    const boot = () => import(new URL("scene3d.min.js?v=4", SCRIPT_URL).href)
+      .then((m) => { m.start({ canvas, reduced }); document.dispatchEvent(new Event("scene3d-ready")); })
+      .catch(() => canvas.remove());                 // keep the 2D fallback
+    const idle = () => ("requestIdleCallback" in window ? requestIdleCallback(boot, { timeout: 2000 }) : setTimeout(boot, 300));
+    if (document.readyState === "complete") idle(); else addEventListener("load", idle, { once: true });
   })();
 })();
