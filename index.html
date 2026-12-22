@@ -1,1009 +1,575 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Ismail Khan - Software Engineer Portfolio</title>
-  <meta content="Ismail Khan - Software Engineer and .NET Developer specializing in web development, REST APIs, and desktop applications. Based in Islamabad, Pakistan." name="description">
-  <meta content="Ismail Khan, Software Engineer, .NET Developer, Web Development, REST API, Desktop Applications, C#, ASP.NET, SQL, JavaScript, HTML, CSS, Islamabad, Pakistan" name="keywords">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ismail Khan — AI Engineer &amp; Backend Engineer</title>
+  <meta name="description" content="Ismail Khan — AI Engineer & Team Lead building multi-agent AI products, RAG-powered LLM applications and scalable .NET / Python backends. Based in Islamabad, Pakistan.">
+  <meta name="keywords" content="Ismail Khan, AI Engineer, Backend Engineer, Multi-Agent, LangGraph, LangChain, RAG, LLM, MCP, FastAPI, ASP.NET Core, .NET, C#, Python, Islamabad, Pakistan">
+  <meta name="author" content="Ismail Khan">
+  <meta name="theme-color" content="#0a0a0c">
+  <link rel="canonical" href="https://ismailkhandev.vercel.app/">
 
-  <!-- Favicons -->
-  <link href="assets/img/favicon.ico" rel="icon">
-  <link href="assets/img/favicon.ico" rel="apple-touch-icon">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ismail Khan — AI Engineer & Backend Engineer">
+  <meta property="og:description" content="Multi-agent AI products, production RAG and scalable backends with Python, C#/.NET and SQL.">
+  <meta property="og:url" content="https://ismailkhandev.vercel.app/">
+  <meta property="og:image" content="https://ismailkhandev.vercel.app/assets/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@IsmailK86802537">
 
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
 
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Main CSS File -->
-  <link href="assets/css/main.css" rel="stylesheet">
-
-  <!-- =======================================================
-  * Template Name: iPortfolio
-  * Template URL: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
-  * Updated: Jun 29 2024 with Bootstrap v5.3.3
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ismail Khan",
+    "jobTitle": "AI Engineer & Team Lead",
+    "worksFor": {"@type": "Organization", "name": "Trail Five Technologies"},
+    "address": {"@type": "PostalAddress", "addressLocality": "Islamabad", "addressCountry": "PK"},
+    "email": "mailto:352ismailkhan@gmail.com",
+    "url": "https://ismailkhandev.vercel.app/",
+    "sameAs": ["https://github.com/352ismail", "https://www.linkedin.com/in/ismail-khan-244174208", "https://twitter.com/IsmailK86802537"]
+  }
+  </script>
 </head>
+<body>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
-<body class="index-page">
-
-  <header id="header" class="header dark-background d-flex flex-column">
-    <i class="header-toggle d-xl-none bi bi-list"></i>
-
-    <div class="profile-img">
-      <img src="assets/img/my-profile-img.jpg" alt="" class="img-fluid rounded-circle">
-    </div>
-
-    <a href="index.html" class="logo d-flex align-items-center justify-content-center">
-      <!-- Uncomment the line below if you also wish to use an image logo -->
-      <!-- <img src="assets/img/logo.png" alt=""> -->
-      <h1 class="sitename">Ismail Khan</h1>
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav-logo" aria-label="Ismail Khan — home">
+      <span class="logo-mark">IK</span>
+      <span class="logo-text">ismail<span class="accent">.dev</span></span>
     </a>
-
-    <div class="social-links text-center">
-      <a href="https://www.facebook.com/352ismailkhan" target="_blank" class="facebook"><i class="bi bi-facebook"></i></a>
-      <a href="https://twitter.com/IsmailK86802537" target="_blank" class="twitter"><i class="bi bi-twitter-x"></i></a>
-      <a href="https://wa.me/+923446025352" target="_blank" class="whatsapp"><i class="bi bi-whatsapp"></i></a>
-      <a href="https://www.linkedin.com/in/ismail-khan-244174208" target="_blank" class="linkedin"><i class="bi bi-linkedin"></i></a>
-      <a href="https://github.com/352ismail" target="_blank" class="github"><i class="bi bi-github"></i></a>
-    </div>
-
-    <nav id="navmenu" class="navmenu">
-      <ul>
-        <li><a href="#hero" class="active"><i class="bi bi-house navicon"></i>Home</a></li>
-        <li><a href="#about"><i class="bi bi-person navicon"></i> About</a></li>
-        <li><a href="#resume"><i class="bi bi-file-earmark-text navicon"></i> Resume</a></li>
-        <li><a href="#languages-courses"><i class="bi bi-translate navicon"></i> Languages & Courses</a></li>
-        <li><a href="#rewards"><i class="bi bi-trophy navicon"></i> Achievements</a></li>
-        <li><a href="#portfolio"><i class="bi bi-images navicon"></i> Portfolio</a></li>
-        <li><a href="#services"><i class="bi bi-hdd-stack navicon"></i> Services</a></li>
-        <li><a href="#contact"><i class="bi bi-envelope navicon"></i> Contact</a></li>
-      </ul>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#cv">CV</a>
+      <a href="#contact">Contact</a>
     </nav>
-
+    <a class="btn btn-sm btn-primary nav-cta" href="assets/docs/Ismail_Khan_CV.pdf" download>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+      Download CV
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
   </header>
 
-  <main class="main">
-
-    <!-- Hero Section -->
-    <section id="hero" class="hero section dark-background">
-
-      <img src="assets/img/hero-bg.jpg" alt="" data-aos="fade-in" class="">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <h2>Ismail Khan</h2>
-        <p>I'm <span class="typed" data-typed-items="Software Engineer, .NET Developer, Web Developer, API Developer">Software Engineer</span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span></p>
-      </div>
-
-    </section><!-- /Hero Section -->
-
-    <!-- About Section -->
-    <section id="about" class="about section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>About</h2>
-        <p>Little information about me - Who am I? I am Ismail Khan, and I completed my undergraduate studies at the University of Swat in 2022. Currently, I reside in Islamabad, Pakistan.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4 justify-content-center">
-          <div class="col-lg-4">
-            <img src="assets/img/my-profile-img.jpg" class="img-fluid" alt="">
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <canvas id="agentGraph" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="status-pill reveal">
+            <span class="pulse"></span>
+            Open to AI &amp; Backend Engineering roles
           </div>
-          <div class="col-lg-8 content">
-            <h2>.NET Developer &amp; Python Developer.</h2>
-            <p class="fst-italic py-3">
-              A software Engineer with more than three years of robust experience in the field, focusing on the integration of API's development using dot-net. I am adept at thriving in dynamic, high-pressure settings, where I creatively and efficiently tackle challenges to meet productivity objectives. My strengths include adaptability, proactive collaboration within teams, and a commitment to implementing clean code principles.
-            </p>
-            <div class="row">
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Education:</strong> <span>University of Swat (2022)</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Website:</strong> <span>https://ismailkhandev.vercel.app/</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Phone:</strong> <span>+923-446025352</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>City:</strong> <span>Islamabad, Pakistan</span></li>
-                </ul>
-              </div>
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Experience:</strong> <span>Since Oct 2022</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Degree:</strong> <span>Bachelor's</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span>352ismailkhan@gmail.com</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Position:</strong> <span>Software Engineer</span></li>
-                </ul>
-              </div>
-            </div>
-            <p class="py-3">
-              <i>Continuously striving for enhancement, I eagerly pursue opportunities for professional growth and refinement. Currently working as a .NET Developer at Trail Five Technologies, Islamabad, where I develop and maintain business-critical backend services. I specialize in building scalable APIs, integrating third-party services, and implementing AI-based solutions using Large Language Models (LLMs) and advanced .NET Core technologies.</i>
-            </p>
+          <p class="hero-hello reveal">Hi, I'm</p>
+          <h1 class="hero-name reveal">
+            <span class="split" data-text="Ismail Khan">Ismail Khan</span>
+          </h1>
+          <p class="hero-role reveal">
+            I build <span class="typed" id="typed" aria-live="polite">multi-agent AI systems</span><span class="caret" aria-hidden="true"></span>
+          </p>
+          <p class="hero-summary reveal">
+            AI &amp; Backend Engineer and Team Lead at <strong>Trail Five Technologies</strong>.
+            I ship agents, RAG-powered LLM apps and multi-tenant platforms with Python, C#/.NET and SQL — from design to deployment.
+          </p>
+          <div class="hero-ctas reveal">
+            <a class="btn btn-primary magnetic" href="assets/docs/Ismail_Khan_CV.pdf" download>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+              Download CV
+            </a>
+            <a class="btn btn-ghost magnetic" href="#projects">See my work</a>
+            <button class="btn btn-ghost magnetic" id="reelBtn" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg>
+              Watch showreel
+            </button>
+          </div>
+          <div class="hero-meta reveal">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Islamabad, PK</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> <span id="localTime">--:--</span> local</span>
+            <span class="socials">
+              <a href="https://github.com/352ismail" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+              <a href="https://www.linkedin.com/in/ismail-khan-244174208" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3zm7 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6v5.4h-4v-4.8c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5v4.9h-4z"/></svg></a>
+              <a href="https://twitter.com/IsmailK86802537" target="_blank" rel="noopener" aria-label="X / Twitter"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+              <a href="https://wa.me/923446025352" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.4.1.1.1.7-.1 1.3z"/></svg></a>
+            </span>
           </div>
         </div>
 
-      </div>
-
-    </section><!-- /About Section -->
-
-    <!-- Stats Section -->
-    <section id="stats" class="stats section">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-3 col-md-6">
-            <div class="stats-item">
-              <i class="bi bi-people"></i>
-              <span data-purecounter-start="0" data-purecounter-end="10" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Clients Worked With</strong> <span>successful collaborations</span></p>
-            </div>
-          </div><!-- End Stats Item -->
-
-          <div class="col-lg-3 col-md-6">
-            <div class="stats-item">
-              <i class="bi bi-journal-richtext"></i>
-              <span data-purecounter-start="0" data-purecounter-end="6" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Completed Projects</strong> <span>diverse software solutions</span></p>
-            </div>
-          </div><!-- End Stats Item -->
-
-          <div class="col-lg-3 col-md-6">
-            <div class="stats-item">
-              <i class="bi bi-trophy"></i>
-              <span data-purecounter-start="0" data-purecounter-end="4" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Winning Awards</strong> <span>recognition for excellence</span></p>
-            </div>
-          </div><!-- End Stats Item -->
-
-          <div class="col-lg-3 col-md-6">
-            <div class="stats-item">
-              <i class="bi bi-cup-hot"></i>
-              <span data-purecounter-start="0" data-purecounter-end="1082" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Cups of Coffee</strong> <span>fueling innovation</span></p>
-            </div>
-          </div><!-- End Stats Item -->
-
-        </div>
-
-      </div>
-
-    </section><!-- /Stats Section -->
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills section light-background">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>My Skills</h2>
-        <p>Technical expertise in modern software development technologies and frameworks</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row skills-content skills-animation">
-
-          <div class="col-lg-6">
-
-            <div class="progress">
-              <span class="skill"><span>C#</span> <i class="val">95%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>Python</span> <i class="val">70%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-            <div class="progress">
-              <span class="skill"><span>Entity Framework Core</span> <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>MVC & ASP.NET Core</span> <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>MS SQL Server</span> <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>API Integration</span> <i class="val">85%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>LINQ</span> <i class="val">85%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
+        <div class="hero-visual reveal">
+          <div class="portrait" data-tilt>
+            <div class="portrait-ring" aria-hidden="true"></div>
+            <img src="assets/img/ismail-portrait.webp" alt="Portrait of Ismail Khan" width="619" height="950" fetchpriority="high">
+            <span class="orbit-chip c1">LangGraph</span>
+            <span class="orbit-chip c2">RAG</span>
+            <span class="orbit-chip c3">.NET Core</span>
+            <span class="orbit-chip c4">MCP</span>
+            <span class="orbit-chip c5">FastAPI</span>
           </div>
 
-          <div class="col-lg-6">
-
-
-            <div class="progress">
-              <span class="skill"><span>Fast API</span> <i class="val">65%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>SignalR</span> <i class="val">85%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>CQRS</span> <i class="val">80%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>ADO.NET</span> <i class="val">85%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>Git</span> <i class="val">85%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>LangChain</span> <i class="val">80%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>LLM Prompting</span> <i class="val">80%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-          </div>
-
-        </div>
-
-        <!-- Additional Skills & Tools -->
-        <div class="row mt-4" data-aos="fade-up" data-aos-delay="200">
-          <div class="col-lg-12">
-            <h4 class="text-center mb-4">Additional Skills & Tools</h4>
-            <div class="row">
-              <div class="col-lg-3 col-md-6 mb-3">
-                <div class="skill-item text-center">
-                  <i class="bi bi-tools"></i>
-                  <h6>Jira</h6>
-                </div>
-              </div>
-              <div class="col-lg-3 col-md-6 mb-3">
-                <div class="skill-item text-center">
-                  <i class="bi bi-cloud"></i>
-                  <h6>IIS Deployments</h6>
-                </div>
-              </div>
-              <div class="col-lg-3 col-md-6 mb-3">
-                <div class="skill-item text-center">
-                  <i class="bi bi-microsoft"></i>
-                  <h6>Azure</h6>
-                </div>
-              </div>
-              <div class="col-lg-3 col-md-6 mb-3">
-                <div class="skill-item text-center">
-                  <i class="bi bi-cloud-upload"></i>
-                  <h6>AWS S3</h6>
-                </div>
-              </div>
-              <div class="col-lg-3 col-md-6 mb-3">
-                <div class="skill-item text-center">
-                  <i class="bi bi-diagram-3"></i>
-                  <h6>Micro Services</h6>
-                </div>
-              </div>
-              <div class="col-lg-3 col-md-6 mb-3">
-                <div class="skill-item text-center">
-                  <i class="bi bi-robot"></i>
-                  <h6>AI/ML Integration</h6>
-                </div>
-              </div>
-              <div class="col-lg-3 col-md-6 mb-3">
-                <div class="skill-item text-center">
-                  <i class="bi bi-database"></i>
-                  <h6>Vector Databases</h6>
-                </div>
-              </div>
-              <div class="col-lg-3 col-md-6 mb-3">
-                <div class="skill-item text-center">
-                  <i class="bi bi-file-earmark-text"></i>
-                  <h6>SAP Crystal Reports</h6>
-                </div>
-              </div>
+          <div class="terminal" aria-label="Animated agent run log">
+            <div class="terminal-bar">
+              <span></span><span></span><span></span>
+              <em>agent-run.log</em>
+              <b class="live-dot">LIVE</b>
             </div>
+            <pre class="terminal-body" id="terminal"></pre>
           </div>
         </div>
-
       </div>
+      <a href="#about" class="scroll-cue" aria-label="Scroll to about"><span></span></a>
+    </section>
 
-    </section><!-- /Skills Section -->
-
-    <!-- Resume Section -->
-    <section id="resume" class="resume section">
-
-
-      <!-- <div class="container section-title" data-aos="fade-up">
-        <h2>Resume</h2>
-        <p>Professional journey and educational background in software development and engineering</p>
-        
-        <a href="assets/docs/resume_ismail.pdf" download class="btn-download">
-          <i class="bi bi-download"></i> Download CV
-        </a>
-      </div> -->
-
-      <div class="container section-title" data-aos="fade-up" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;">
-        <h2 style="margin: 0;">Resume</h2>
-        
-        <p>Professional journey and educational background in software development and engineering</p>
-        <a href="assets/docs/resume_ismail.pdf" target="_blank" rel="noopener noreferrer" class="btn-download" download="resume_ismail.pdf">
-          Download CV
-        </a>
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>LangGraph</span><i>✦</i><span>LangChain</span><i>✦</i><span>CrewAI</span><i>✦</i><span>AutoGen</span><i>✦</i><span>MCP</span><i>✦</i><span>RAG · Hybrid Search</span><i>✦</i><span>Qdrant</span><i>✦</i><span>pgvector</span><i>✦</i><span>QLoRA</span><i>✦</i><span>Langfuse</span><i>✦</i><span>FastAPI</span><i>✦</i><span>ASP.NET Core</span><i>✦</i><span>EF Core</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>RabbitMQ</span><i>✦</i><span>gRPC</span><i>✦</i><span>Docker</span><i>✦</i><span>Kubernetes</span><i>✦</i>
+        <span>LangGraph</span><i>✦</i><span>LangChain</span><i>✦</i><span>CrewAI</span><i>✦</i><span>AutoGen</span><i>✦</i><span>MCP</span><i>✦</i><span>RAG · Hybrid Search</span><i>✦</i><span>Qdrant</span><i>✦</i><span>pgvector</span><i>✦</i><span>QLoRA</span><i>✦</i><span>Langfuse</span><i>✦</i><span>FastAPI</span><i>✦</i><span>ASP.NET Core</span><i>✦</i><span>EF Core</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>RabbitMQ</span><i>✦</i><span>gRPC</span><i>✦</i><span>Docker</span><i>✦</i><span>Kubernetes</span><i>✦</i>
       </div>
-
-      <div class="container">
-
-        <div class="row">
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <h3 class="resume-title">Sumary</h3>
-
-            <div class="resume-item pb-0">
-              <h4>Ismail Khan</h4>
-              <p><em>Passionate Software Engineer with expertise in .NET development, creating innovative solutions through software development. Experienced in web, desktop, and mobile application development with strong database management skills.</em></p>
-              <ul>
-                <li>Islam abad Pakistan</li>
-                <li>+923-446025352</li>
-                <li>352ismailkhan@gmail.com</li>
-              </ul>
-            </div><!-- Edn Resume Item -->
-
-            <h3 class="resume-title">Education</h3>
-            <div class="resume-item">
-              <h4>BS Computer Science</h4>
-              <h5>January 2018 - January 2022</h5>
-              <p><em>University of Swat, Khyber Pakhtunkhwa, Pakistan</em></p>
-              <p>Completed undergraduate studies in Computer Science, gaining comprehensive knowledge in programming, software development, and computer systems. Recipient of the University's Top Achiever Award, acknowledged four consecutive times for outstanding academic performance.</p>
-            </div><!-- Edn Resume Item -->
-
-          </div>
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-            <h3 class="resume-title">Professional Experience</h3>
-            <div class="resume-item">
-              <h4>.NET Developer</h4>
-              <h5>December 2022 - Present</h5>
-              <p><em>Trail Five Technologies, Islamabad, Pakistan</em></p>
-              <ul>
-                <li>Developed and maintained business-critical backend services for brelli.nl, one of the prominent car leasing companies in the Netherlands, using .NET Core</li>
-                <li>Designed and implemented robust RESTful APIs, supporting complex leasing workflows, vehicle management, and customer documentation</li>
-                <li>Integrated third-party services and external APIs like SCRIVE for digital signature, Hiltermann, DutchFinance Bank API for online transactions</li>
-                <li>Developed and optimized database queries using Entity Framework Core for handling large volumes of leasing data</li>
-                <li>Designed and implemented a multi-tenant architecture in .NET Core with AI-based capabilities and Large Language Models (LLMs) integration</li>
-                <li>Implemented Prompt Summarization and RAG (Retrieval-Augmented Generation) techniques to enhance response accuracy</li>
-                <li>Worked with Embedding Models and Vector Databases for semantic search and contextual understanding</li>
-                <li>Utilized Langchain and LangGraph to manage complex AI agent workflows and memory handling</li>
-                <li>Worked within an Agile environment, collaborating closely with front-end developers, testers, and product managers</li>
-              </ul>
-            </div><!-- Edn Resume Item -->
-
-            <div class="resume-item">
-              <h4>.NET Developer</h4>
-              <h5>August 2022 - October 2022</h5>
-              <p><em>Swat University, Khyber Pakhtunkhwa, Pakistan</em></p>
-              <ul>
-                <li>Designed and developed a robust desktop application using ADO.NET and MS SQL Server for student and academic record keeping</li>
-                <li>Built a centralized Examination Management System, streamlining processes from student registration to final transcript generation</li>
-                <li>Implemented GPA and CGPA calculator for each student and semester, enabling real-time academic performance tracking</li>
-                <li>Developed modules for student registration, handling course enrollments, subject assignments, and semester activation</li>
-                <li>Created a student clearance workflow to automate approvals during graduation or semester withdrawal</li>
-                <li>Utilized SAP Crystal Reports to generate dynamic reports including Identity Cards, Examination Forms, DMCs, and Official Transcripts</li>
-                <li>Enabled role-based access control to differentiate privileges among administrators, exam controllers, and department heads</li>
-                <li>Conducted performance tuning and query optimization to handle large volumes of academic and examination data efficiently</li>
-              </ul>
-            </div><!-- Edn Resume Item -->
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section><!-- /Resume Section -->
-
-    <!-- Languages & Courses Section -->
-    <section id="languages-courses" class="languages-courses section light-background">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Languages & Courses</h2>
-        <p>Professional development and language proficiency</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-6">
-            <div class="languages-item">
-              <h4  style="margin-bottom: 20px;">Languages</h4>
-              <div class="row">
-                <div class="col-12">
-                  <div class="language-item"  style="margin-bottom: 20px;">
-                    <h5>English</h5>
-                    <div class="progress">
-                      <div class="progress-bar" role="progressbar" style="width: 95%" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-12">
-                  <div class="language-item"  style="margin-bottom: 20px;">
-                    <h5>Urdu</h5>
-                    <div class="progress">
-                      <div class="progress-bar" role="progressbar" style="width: 95%" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-12">
-                  <div class="language-item"  style="margin-bottom: 20px;">
-                    <h5>Pashto</h5>
-                    <div class="progress">
-                      <div class="progress-bar" role="progressbar" style="width: 99%" aria-valuenow="99" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-6">
-            <div class="courses-item">
-              <h4>Professional Courses</h4>
-              <div class="course-item">
-                <h5>C# .NET Core (KPSDP)</h5>
-                <p><em>March 2024 - June 2024</em></p>
-                <p>Advanced training in C# and .NET Core development, covering modern development practices, microservices architecture, and cloud integration.</p>
-              </div>
-
-              <div class="course-item">
-                <h5>The art of public speaking (LUMS)</h5>
-                <p><em>June 2025 - July 2025</em></p>
-                <p>Improved my confidence, communication, and presentation skills by learning how to deliver clear, engaging, and impactful speeches.</p>
-              </div>
-            </div>
-          </div>
-          
-
-        </div>
-
-      </div>
-
-    </section><!-- /Languages & Courses Section -->
-
-    <!-- Rewards & Achievements Section -->
-    <section id="rewards" class="rewards section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Rewards & Achievements</h2>
-        <p>Recognition for outstanding performance and academic excellence</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4 justify-content-center">
-
-          <div class="col-lg-8">
-            <div class="reward-item text-center">
-              <div class="reward-icon">
-                <i class="bi bi-trophy-fill"></i>
-              </div>
-              <h4>University's Top Achiever Award</h4>
-              <p><em>University of Swat</em></p>
-              <p>Acknowledged four consecutive times for outstanding academic performance during my BS Computer Science program. This recognition reflects my dedication to excellence and consistent high performance throughout my academic journey.</p>
-              <div class="reward-badge">
-                <span class="badge bg-primary">4x Recipient</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-
-    </section><!-- /Rewards & Achievements Section -->
-
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="portfolio section light-background">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Our Works</h2>
-        <p>What we are proud of - Showcasing completed projects and innovative solutions</p>
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
-
-          <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
-            <li data-filter="*" class="filter-active">All</li>
-            <li data-filter=".filter-website">Website Development</li>
-            <li data-filter=".filter-api">REST API Development</li>
-            <li data-filter=".filter-desktop">Desktop Applications</li>
-          </ul><!-- End Portfolio Filters -->
-
-          <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
-
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-desktop">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/app-2.jpg" class="img-fluid" alt="">
-                <div class="portfolio-info">
-                  <h4>Computerization of GC Madyan</h4>
-                  <p>Developed using C#, .Net Framework and MS Sql Server.</p>
-                  <a href="assets/img/portfolio/app-2.jpg" title="Computerization of GC Madyan" data-gallery="portfolio-gallery-desktop" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="https://github.com/352ismail/GC-Madyan-Swat-Project-" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-desktop">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/elysiaAI.jpg" class="img-fluid" alt="">
-                <div class="portfolio-info">
-                  <h4>Elysia AI</h4>
-                  <p>your AI therapist, developed in Python</p>
-                  <a href="assets/img/portfolio/elysiaAI.jpg" title="ElysiaAI" data-gallery="portfolio-gallery-desktop" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="https://github.com/352ismail/ElysiaAI" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-      
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-desktop">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/app-1.jpg" class="img-fluid" alt="">
-                <div class="portfolio-info">
-                  <h4>HR Leave Manangement API</h4>
-                  <p>Developed using C#,EF core, ASP.NET technology and Microsoft SQL.</p>
-                  <a href="assets/img/portfolio/app-1.jpg" title="Smart School System" data-gallery="portfolio-gallery-desktop" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="https://github.com/352ismail/HR.LeaveManagement" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-website">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/product-1.jpg" class="img-fluid" alt="">
-                <div class="portfolio-info">
-                  <h4>Sellix Microservices API</h4>
-                  <p>Developed using C#,EF core, ASP.NET, Microservices architecture with backend in Microsoft SQL</p>
-                  <a href="assets/img/portfolio/product-1.jpg" title="Online Voting System" data-gallery="portfolio-gallery-website" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                 
-                </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-api">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/branding-1.jpg" class="img-fluid" alt="">
-                <div class="portfolio-info">
-                  <h4>Scherepe Lease Deal API</h4>
-                  <p>Developed using EF Core, .NET Core, MS SQL.</p>
-                  <a href="assets/img/portfolio/branding-1.jpg" title="Scherepe Lease Deal API" data-gallery="portfolio-gallery-api" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                 
-                </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-api">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/books-1.jpg" class="img-fluid" alt="">
-                <div class="portfolio-info">
-                  <h4>Online Results API</h4>
-                  <p>Developed using EF Core, .NET Core, Microsoft SQL.</p>
-                  <a href="assets/img/portfolio/books-1.jpg" title="Online Results API" data-gallery="portfolio-gallery-api" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  
-                </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-desktop">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/product-2.jpg" class="img-fluid" alt="">
-                <div class="portfolio-info">
-                  <h4>Sanam Tailor House</h4>
-                  <p>Developed using C#, .Net Framework and MS Sql Server.</p>
-                  <a href="assets/img/portfolio/product-2.jpg" title="Sanam Tailor House" data-gallery="portfolio-gallery-desktop" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                 
-                </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-
-          </div><!-- End Portfolio Container -->
-
-        </div>
-
-      </div>
-
-    </section><!-- /Portfolio Section -->
-
-    <!-- Services Section -->
-    <section id="services" class="services section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Services</h2>
-        <p>What we really know how - Professional software development services with expertise in modern technologies</p>
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="row gy-4">
-
-
-     <!-- Web & API Development -->
-     <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="100">
-      <div class="icon flex-shrink-0"><i class="bi bi-globe"></i></div>
-      <div>
-        <h4 class="title"><a href="#" class="stretched-link">Web & REST API Development</a></h4>
-        <p class="description">
-          Expertise in building secure and scalable backend systems using <strong>.NET Core</strong> and <strong>FastAPI</strong>.
-          I design clean, high-performance RESTful APIs and microservices integrating external systems, databases, and AI workflows for seamless data exchange.
-        </p>
-      </div>
-    </div><!-- End Service Item -->
-
-    <!-- AI Agents & Workflow Automation -->
-    <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="200">
-      <div class="icon flex-shrink-0"><i class="bi bi-cpu"></i></div>
-      <div>
-        <h4 class="title"><a href="#" class="stretched-link">AI Agents & Workflow Automation</a></h4>
-        <p class="description">
-          I develop intelligent AI-driven workflows using <strong>Python, LangChain, and LangGraph</strong>. 
-          From prompt engineering and RAG pipelines to vector database integration, I build modular AI agents that automate business processes and enhance productivity.
-        </p>
-      </div>
-    </div><!-- End Service Item -->
-
-    <!-- Desktop Application Development -->
-    <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="300">
-      <div class="icon flex-shrink-0"><i class="bi bi-laptop"></i></div>
-      <div>
-        <h4 class="title"><a href="#" class="stretched-link">Desktop Application Development</a></h4>
-        <p class="description">
-          I create powerful and efficient <strong>Windows desktop applications</strong> using <strong>C#, ADO.NET, and MS SQL Server</strong>.
-          These apps include automation, dynamic reporting, and database-driven modules tailored for organizational workflows.
-        </p>
-      </div>
-    </div><!-- End Service Item -->
-
-    <!-- Database Design & Optimization -->
-    <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="400">
-      <div class="icon flex-shrink-0"><i class="bi bi-database"></i></div>
-      <div>
-        <h4 class="title"><a href="#" class="stretched-link">Database Design & Optimization</a></h4>
-        <p class="description">
-          Skilled in <strong>MS SQL Server</strong> and <strong>Entity Framework Core</strong>, 
-          I design optimized database schemas, write efficient queries, and ensure data security and integrity for high-volume applications.
-        </p>
-      </div>
-    </div><!-- End Service Item -->
-
-    <!-- Version Control & CI/CD -->
-    <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="500">
-      <div class="icon flex-shrink-0"><i class="bi bi-git"></i></div>
-      <div>
-        <h4 class="title"><a href="#" class="stretched-link">Version Control & CI/CD</a></h4>
-        <p class="description">
-          Proficient with <strong>Git, Bitbucket, and CI/CD pipelines</strong>. 
-          I ensure collaborative, traceable, and automated deployment workflows to maintain high-quality code delivery across environments.
-        </p>
-      </div>
-    </div><!-- End Service Item -->
-
-    <!-- Cloud & Deployment -->
-    <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="600">
-      <div class="icon flex-shrink-0"><i class="bi bi-cloud-arrow-up"></i></div>
-      <div>
-        <h4 class="title"><a href="#" class="stretched-link">Cloud Integration & Deployments</a></h4>
-        <p class="description">
-          Experienced in deploying and managing applications on <strong>Azure</strong> and <strong>AWS S3</strong>.
-          I handle end-to-end deployment pipelines, application hosting, and configuration for secure, scalable cloud environments.
-        </p>
-      </div>
-    </div><!-- End Service Item -->
     </div>
 
-      </div>
-
-    </section><!-- /Services Section -->
-
-    <!-- Testimonials Section -->
-    <section id="testimonials" class="testimonials section light-background">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Testimonials</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="swiper init-swiper">
-          <script type="application/json" class="swiper-config">
-            {
-              "loop": true,
-              "speed": 600,
-              "autoplay": {
-                "delay": 5000
-              },
-              "slidesPerView": "auto",
-              "pagination": {
-                "el": ".swiper-pagination",
-                "type": "bullets",
-                "clickable": true
-              },
-              "breakpoints": {
-                "320": {
-                  "slidesPerView": 1,
-                  "spaceBetween": 40
-                },
-                "1200": {
-                  "slidesPerView": 3,
-                  "spaceBetween": 1
-                }
-              }
-            }
-          </script>
-          <div class="swiper-wrapper">
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Working with Ismail has been a pleasure. He’s a skilled and dedicated software engineer with strong problem-solving abilities and a deep understanding of his work. He’s a great team player, communicates clearly, and is always ready to help. Any team would be lucky to have him.</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
-                <h3>Muhammad Ibrahim</h3>
-                <h4>Ceo &amp; Founder</h4>
-              </div>
-            </div><!-- End testimonial item -->
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>His strong expertise in .NET development, combined with over 3 years of hands-on experience, allows him to deliver clean, efficient, and reliable solutions. Beyond his technical skills, Ismail is a great team player and a genuinely good person who brings positivity and professionalism to every project he’s part of.                  </span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-2.jpg" class="testimonial-img" alt="">
-                <h3>Fayaz Ahmad</h3>
-                <h4>.NET Developer</h4>
-              </div>
-            </div><!-- End testimonial item -->
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>He has guided me professionally, teaching the importance of focus, discipline, and teamwork. His support and knowledge have motivated me to improve my IT skills and keep learning. I truly appreciate his positive attitude and the way he inspires others to grow with confidence.</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-3.jpg" class="testimonial-img" alt="">
-                <h3>Muhammad Suliman</h3>
-                <h4>junior developer, Student</h4>
-              </div>
-            </div><!-- End testimonial item -->
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>He is a dedicated, responsible, and reliable individual. They maintain a positive attitude and work well with others. Their professionalism and integrity make them a valuable asset to any team.</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-4.jpg" class="testimonial-img" alt="">
-                <h3>Ihsan Ullah</h3>
-                <h4>Teacher</h4>
-              </div>
-            </div><!-- End testimonial item -->
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Ismail Khan is a skilled, dedicated, and dependable professional with a strong work ethic and problem-solving mindset. He consistently delivers quality work with professionalism and creativity. His positive attitude, teamwork, and sincerity make him a valued and inspiring colleague.</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-5.jpg" class="testimonial-img" alt="">
-                <h3>Imran Khan</h3>
-                <h4>.Net developer, Python Expert, Teacher</h4>
-              </div>
-            </div>
-
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">01 — About</span>
+          <h2>From desktop apps to <em>autonomous agents</em>.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p class="lead">
+              I'm an AI and Backend Engineer who builds AI agents, RAG-powered LLM applications and scalable backend services.
+              I currently lead an engineering team at Trail Five Technologies, owning architecture, design and code reviews for multi-agent products running on microservices.
+            </p>
+            <p>
+              My path started with a college management system in .NET and SQL Server, moved through ASP.NET Core APIs for a Dutch vehicle-leasing platform,
+              and today sits at the edge of agentic AI: tender-analysis agents, a self-driving software factory, and a multi-agent trip planner.
+              I care about the boring parts too — evals, tracing, guardrails and clean architecture — because that's what makes AI ship.
+            </p>
+            <ul class="facts">
+              <li><span>Role</span>AI Engineer &amp; Team Lead</li>
+              <li><span>Company</span>Trail Five Technologies</li>
+              <li><span>Based in</span>Islamabad, Pakistan</li>
+              <li><span>Education</span>BS Computer Science, University of Swat</li>
+              <li><span>Email</span><a href="mailto:352ismailkhan@gmail.com">352ismailkhan@gmail.com</a></li>
+              <li><span>Languages</span>English · Urdu · Pashto</li>
+            </ul>
           </div>
-          <div class="swiper-pagination"></div>
+          <div class="stats">
+            <div class="stat reveal"><b data-count="4" data-suffix="+">0</b><span>Years shipping production software</span></div>
+            <div class="stat reveal"><b data-count="6" data-suffix="+">0</b><span>Products delivered end to end</span></div>
+            <div class="stat reveal"><b data-count="3">0</b><span>Roles grown into — Junior → Mid → Lead</span></div>
+            <div class="stat reveal"><b data-count="4" data-suffix="×">0</b><span>University Top Achiever Award</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">02 — Experience</span>
+          <h2>Where I've been <em>building</em>.</h2>
         </div>
 
+        <ol class="timeline" id="timeline">
+          <span class="timeline-line" aria-hidden="true"><span class="timeline-fill"></span></span>
+
+          <li class="tl-item reveal">
+            <div class="tl-dot current" aria-hidden="true"></div>
+            <div class="tl-head">
+              <h3>AI Engineer &amp; Team Lead</h3>
+              <span class="tl-date">2025 — Present</span>
+            </div>
+            <p class="tl-org">Trail Five Technologies · Islamabad</p>
+            <ul class="tl-points">
+              <li>Lead an engineering team building multi-agent AI products on microservices; own architecture, design and code reviews.</li>
+              <li>Set up agent evals, tracing and guardrails (LLM-as-a-Judge, LangSmith, Langfuse) to measure changes before release.</li>
+              <li>Set up NetBird private networking and Nginx/Traefik reverse proxies for microservices talking over RabbitMQ and gRPC.</li>
+            </ul>
+            <div class="tl-projects">
+              <a href="https://troth.trailfive.com" target="_blank" rel="noopener">Tender Automation Platform ↗</a>
+              <a href="https://boldware.work" target="_blank" rel="noopener">Autonomous CRM &amp; Software Factory ↗</a>
+              <a href="https://trangotrip.com" target="_blank" rel="noopener">Trango Trip ↗</a>
+            </div>
+          </li>
+
+          <li class="tl-item reveal">
+            <div class="tl-dot" aria-hidden="true"></div>
+            <div class="tl-head">
+              <h3>Full Stack Engineer (Mid-Level)</h3>
+              <span class="tl-date">2023 — 2024</span>
+            </div>
+            <p class="tl-org">Trail Five Technologies · Islamabad</p>
+            <ul class="tl-points">
+              <li><strong>Symphon AI:</strong> tenant-isolated AI workspaces in .NET Core with real-time LLM assistants.</li>
+              <li>Built an AI-and-rules “Gatekeeper” that validates and merges changes to a master prompt repository.</li>
+              <li>RAG prompt-optimization loop over embedded company knowledge to reduce hallucination; fine-tuned an Ollama-hosted model with QLoRA to score prompts.</li>
+              <li>Orchestrated agent workflows (memory, tool selection, routing) with LangChain and LangGraph; payment gateway and WhatsApp notifications.</li>
+              <li><strong>Brelli V2:</strong> redesigned leasing, vehicle and document screens and wired them to ASP.NET Core APIs.</li>
+            </ul>
+          </li>
+
+          <li class="tl-item reveal">
+            <div class="tl-dot" aria-hidden="true"></div>
+            <div class="tl-head">
+              <h3>Junior .NET Backend Developer</h3>
+              <span class="tl-date">2022 — 2023</span>
+            </div>
+            <p class="tl-org">Trail Five Technologies · Islamabad</p>
+            <ul class="tl-points">
+              <li><strong>Brelli — Vehicle Leasing CRM (Netherlands):</strong> REST APIs and microservices with ASP.NET Core (.NET 6/8), EF Core and SQL Server.</li>
+              <li>Integrated SCRIVE digital signatures, DutchFinance and bank APIs.</li>
+              <li>Automated deal approvals and document generation with role-based access for dealers, partners and customers.</li>
+              <li>Optimized SQL Server queries and refactored performance bottlenecks in an Agile team.</li>
+            </ul>
+          </li>
+
+          <li class="tl-item reveal">
+            <div class="tl-dot" aria-hidden="true"></div>
+            <div class="tl-head">
+              <h3>.NET Desktop Developer (Project)</h3>
+              <span class="tl-date">2021 — 2022</span>
+            </div>
+            <p class="tl-org">Government College Madyan · Swat</p>
+            <ul class="tl-points">
+              <li>Built a college management system (.NET Framework 4, ADO.NET, MS SQL) that replaced Excel-based results and records — used in daily operations.</li>
+              <li>Exam management, GPA/CGPA, registration, enrollment and a student clearance workflow.</li>
+              <li>ID cards, exam forms, DMCs, results and transcripts generated with SAP Crystal Reports.</li>
+            </ul>
+          </li>
+        </ol>
       </div>
+    </section>
 
-    </section><!-- /Testimonials Section -->
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">03 — Selected work</span>
+          <h2>Things I've <em>shipped</em>.</h2>
+          <div class="filters" role="tablist" aria-label="Filter projects">
+            <button class="filter active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter" data-filter="ai" role="tab" aria-selected="false">Agentic AI</button>
+            <button class="filter" data-filter="backend" role="tab" aria-selected="false">Backend / .NET</button>
+            <button class="filter" data-filter="oss" role="tab" aria-selected="false">Open source</button>
+          </div>
+        </div>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact section">
+        <div class="projects" id="projectGrid">
+          <article class="project featured reveal" data-cat="ai">
+            <div class="project-visual v-tender" aria-hidden="true">
+              <div class="doc"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="agents"><b>Technical</b><b>Financial</b><b>Compliance</b></div>
+              <div class="score"><span>Win score</span><strong data-score="82">0</strong></div>
+            </div>
+            <div class="project-body">
+              <div class="project-tags"><span>Multi-tenant</span><span>Parallel agents</span><span>Pydantic</span></div>
+              <h3>Tender Automation Platform</h3>
+              <p>Parallel agents read large tender documents section by section, extract technical, financial and compliance requirements into validated structured outputs, and a scoring engine rates win/rejection factors for go/no-go bid decisions.</p>
+              <a class="project-link" href="https://troth.trailfive.com" target="_blank" rel="noopener">troth.trailfive.com ↗</a>
+            </div>
+          </article>
 
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Contacts</h2>
-        <p>All to contact us - Get in touch for professional software development services</p>
-      </div><!-- End Section Title -->
+          <article class="project featured reveal" data-cat="ai">
+            <div class="project-visual v-factory" aria-hidden="true">
+              <div class="board">
+                <div class="col"><em>To do</em><i class="card c-a"></i><i class="card"></i></div>
+                <div class="col"><em>Agent</em><i class="card c-b"></i></div>
+                <div class="col"><em>PR</em><i class="card c-c"></i></div>
+              </div>
+              <div class="pr-toast">✓ PR #142 opened by agent</div>
+            </div>
+            <div class="project-body">
+              <div class="project-tags"><span>MCP</span><span>Tool calling</span><span>AST graph</span></div>
+              <h3>Autonomous CRM &amp; Software Factory</h3>
+              <p>Agents pick up board tasks, edit code and raise pull requests for features and bug fixes — connected to the codebase, task board and Git via MCP. An AST-based code knowledge graph gives LLMs structured context and cuts token usage.</p>
+              <a class="project-link" href="https://boldware.work" target="_blank" rel="noopener">boldware.work ↗</a>
+            </div>
+          </article>
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
+          <article class="project reveal" data-cat="ai">
+            <div class="project-visual v-trip" aria-hidden="true">
+              <svg viewBox="0 0 200 110" preserveAspectRatio="none"><path class="route" d="M10 90 C 50 10, 90 100, 130 40 S 180 30, 190 20"/></svg>
+              <span class="pin p1"></span><span class="pin p2"></span><span class="pin p3"></span>
+            </div>
+            <div class="project-body">
+              <div class="project-tags"><span>LangChain</span><span>Local LLMs</span><span>Playwright</span></div>
+              <h3>Trango Trip — Multi-Agent Trip Planner</h3>
+              <p>Multi-agent planner on a FastAPI + PostgreSQL API, with Google Maps data scraped via Selenium/Playwright, review sentiment analysis and personalized place recommendations.</p>
+              <a class="project-link" href="https://trangotrip.com" target="_blank" rel="noopener">trangotrip.com ↗</a>
+            </div>
+          </article>
 
-        <div class="row gy-4">
+          <article class="project reveal" data-cat="ai">
+            <div class="project-visual v-rag" aria-hidden="true">
+              <div class="vec">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="gate">Gatekeeper ✓</div>
+            </div>
+            <div class="project-body">
+              <div class="project-tags"><span>RAG</span><span>QLoRA</span><span>.NET Core</span></div>
+              <h3>Symphon AI</h3>
+              <p>Tenant-isolated AI workspaces with real-time assistants, a RAG prompt-optimization loop, a QLoRA-tuned prompt scorer and an AI-and-rules Gatekeeper guarding the master prompt repository.</p>
+              <span class="project-link muted">Client project · private</span>
+            </div>
+          </article>
 
-          <div class="col-lg-5">
+          <article class="project reveal" data-cat="backend">
+            <div class="project-visual v-lease" aria-hidden="true">
+              <div class="flow"><b>Deal</b><i></i><b>Approve</b><i></i><b>Sign</b><i></i><b>Docs</b></div>
+            </div>
+            <div class="project-body">
+              <div class="project-tags"><span>ASP.NET Core</span><span>EF Core</span><span>SCRIVE</span></div>
+              <h3>Brelli — Vehicle Leasing CRM</h3>
+              <p>Backend APIs and microservices for a Dutch leasing company: digital signatures, DutchFinance and bank integrations, automated approvals and RBAC for dealers, partners and customers. Later rebuilt the V2 front end.</p>
+              <a class="project-link" href="https://brelli.nl" target="_blank" rel="noopener">brelli.nl ↗</a>
+            </div>
+          </article>
 
-            <div class="info-wrap">
-              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="200">
-                <i class="bi bi-geo-alt flex-shrink-0"></i>
-                <div>
-                  <h3>Our Address</h3>
-                  <p>Islamabad Pakistan</p>
-                </div>
-              </div><!-- End Info Item -->
+          <article class="project reveal" data-cat="backend oss">
+            <div class="project-visual v-college" aria-hidden="true">
+              <div class="gpa"><span>CGPA</span><strong>3.84</strong></div>
+            </div>
+            <div class="project-body">
+              <div class="project-tags"><span>.NET Framework</span><span>ADO.NET</span><span>Crystal Reports</span></div>
+              <h3>College Management System</h3>
+              <p>Replaced Excel-based records at GC Madyan: exams, GPA/CGPA, enrollment, clearance and one-click transcripts, DMCs and ID cards.</p>
+              <a class="project-link" href="https://github.com/352ismail/GC-Madyan-Swat-Project-" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </article>
 
-              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
-                <i class="bi bi-telephone flex-shrink-0"></i>
-                <div>
-                  <h3>Call Us</h3>
-                  <p>+923-446025352</p>
-                </div>
-              </div><!-- End Info Item -->
+          <article class="project reveal" data-cat="backend oss">
+            <div class="project-visual v-pos" aria-hidden="true">
+              <div class="receipt"><i></i><i></i><i></i><b>Total</b></div>
+            </div>
+            <div class="project-body">
+              <div class="project-tags"><span>.NET</span><span>JWT</span><span>Razor Pages</span></div>
+              <h3>WatsBit POS</h3>
+              <p>Point-of-sale system with a JWT-secured REST API and Razor Pages app: sales, purchases, returns, stock, barcodes, suppliers and receivables, with role-based permissions.</p>
+              <a class="project-link" href="https://github.com/352ismail/WatsBit_POS" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </article>
 
-              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
-                <i class="bi bi-envelope flex-shrink-0"></i>
-                <div>
-                  <h3>Email Us</h3>
-                  <p>352ismailkhan@gmail.com</p>
-                </div>
-              </div><!-- End Info Item -->
+          <article class="project reveal" data-cat="ai oss">
+            <div class="project-visual v-chat" aria-hidden="true">
+              <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span>
+            </div>
+            <div class="project-body">
+              <div class="project-tags"><span>Python</span><span>LLM</span></div>
+              <h3>Elysia AI</h3>
+              <p>A supportive, therapy-style chatbot built in Python on top of LLM APIs.</p>
+              <a class="project-link" href="https://github.com/352ismail/ElysiaAI" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </article>
 
-              <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d82453.0!2d72.99989!3d33.67443!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sG-11/3%2C%20Islamabad%2C%20Pakistan!5e0!3m2!1sen!2s!4v1676961268712!5m2!1sen!2s" frameborder="0" style="border:0; width: 100%; height: 270px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <article class="project reveal" data-cat="backend oss">
+            <div class="project-visual v-cqrs" aria-hidden="true">
+              <div class="cq"><b>Command</b><b>Query</b></div>
+            </div>
+            <div class="project-body">
+              <div class="project-tags"><span>Clean Architecture</span><span>MediatR</span><span>CQRS</span></div>
+              <h3>HR Leave Management</h3>
+              <p>Leave management API in ASP.NET Core using Clean Architecture, MediatR and CQRS.</p>
+              <a class="project-link" href="https://github.com/352ismail/HR.LeaveManagement" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="gh-live reveal">
+          <div class="gh-head">
+            <span class="pulse"></span>
+            <h3>Live from GitHub</h3>
+            <a href="https://github.com/352ismail" target="_blank" rel="noopener">@352ismail ↗</a>
+          </div>
+          <div class="gh-list" id="ghList"><p class="muted">Loading recent repositories…</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">04 — Toolbox</span>
+          <h2>The <em>stack</em> I reach for.</h2>
+        </div>
+        <div class="skills">
+          <div class="skill-card reveal">
+            <h3>Agentic AI</h3>
+            <div class="chips"><span>LangGraph</span><span>LangChain</span><span>CrewAI</span><span>AutoGen</span><span>MCP</span><span>Tool Calling</span><span>n8n</span><span>Hermes</span><span>OpenClaw</span><span>Custom Agents</span></div>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Generative AI &amp; RAG</h3>
+            <div class="chips"><span>LLM APIs</span><span>Prompt &amp; Context Engineering</span><span>Hybrid Search</span><span>Reranking</span><span>Pinecone</span><span>Qdrant</span><span>pgvector</span><span>Embeddings</span><span>LoRA / QLoRA</span></div>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Evaluation &amp; Security</h3>
+            <div class="chips"><span>LLM-as-a-Judge</span><span>Evals</span><span>LangSmith</span><span>Langfuse</span><span>OpenTelemetry</span><span>Guardrails</span><span>Red-Teaming</span><span>PII Redaction</span></div>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Backend &amp; Data</h3>
+            <div class="chips"><span>FastAPI</span><span>ASP.NET Core</span><span>REST</span><span>gRPC</span><span>Microservices</span><span>RabbitMQ</span><span>CQRS</span><span>Multi-Tenancy</span><span>RBAC</span><span>PostgreSQL</span><span>SQL Server</span><span>MySQL</span><span>Redis</span></div>
+          </div>
+          <div class="skill-card reveal">
+            <h3>.NET</h3>
+            <div class="chips"><span>C#</span><span>ASP.NET Core</span><span>MVC</span><span>EF Core</span><span>LINQ</span><span>ADO.NET</span><span>SignalR</span><span>Crystal Reports</span></div>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Languages &amp; ML</h3>
+            <div class="chips"><span>Python (AsyncIO, Pydantic)</span><span>C#</span><span>SQL</span><span>TypeScript</span><span>JavaScript</span><span>PyTorch</span><span>Hugging Face</span><span>NLP</span><span>Sentiment Analysis</span></div>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Cloud &amp; DevOps</h3>
+            <div class="chips"><span>Docker</span><span>Kubernetes</span><span>CI/CD</span><span>Nginx</span><span>Traefik</span><span>NetBird</span><span>AWS Bedrock · S3</span><span>GCP Vertex AI</span><span>Azure AI</span><span>Linux</span></div>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Automation &amp; Practice</h3>
+            <div class="chips"><span>Selenium</span><span>Playwright</span><span>Web Scraping</span><span>Agile / Scrum</span><span>SOLID</span><span>Clean Architecture</span><span>Code Reviews</span><span>Git · Jira</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CV + CREDENTIALS ============ -->
+    <section class="section" id="cv">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">05 — Résumé</span>
+          <h2>Take the <em>full story</em> with you.</h2>
+        </div>
+        <div class="cv-grid">
+          <div class="cv-card reveal">
+            <div class="cv-preview" aria-hidden="true">
+              <div class="paper p2"></div>
+              <div class="paper p1">
+                <strong>ISMAIL KHAN</strong>
+                <small>AI Engineer | Backend Engineer</small>
+                <i></i><i></i><i class="short"></i><i></i><i></i><i class="short"></i><i></i><i></i>
+              </div>
+            </div>
+            <div class="cv-info">
+              <h3>Ismail_Khan_CV.pdf</h3>
+              <p class="muted">2 pages · PDF · updated 2026</p>
+              <div class="cv-actions">
+                <a class="btn btn-primary magnetic" href="assets/docs/Ismail_Khan_CV.pdf" download>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+                  Download CV
+                </a>
+                <a class="btn btn-ghost" href="assets/docs/Ismail_Khan_CV.pdf" target="_blank" rel="noopener">Open in browser ↗</a>
+                <a class="btn btn-ghost" href="#json-cv">{ } JSON CV</a>
+              </div>
             </div>
           </div>
 
-          <div class="col-lg-7">
-            <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
-              <div class="row gy-4">
-
-                <div class="col-md-6">
-                  <label for="name-field" class="pb-2">Your Name</label>
-                  <input type="text" name="name" id="name-field" class="form-control" required="">
-                </div>
-
-                <div class="col-md-6">
-                  <label for="email-field" class="pb-2">Your Email</label>
-                  <input type="email" class="form-control" name="email" id="email-field" required="">
-                </div>
-
-                <div class="col-md-12">
-                  <label for="subject-field" class="pb-2">Subject</label>
-                  <input type="text" class="form-control" name="subject" id="subject-field" required="">
-                </div>
-
-                <div class="col-md-12">
-                  <label for="message-field" class="pb-2">Message</label>
-                  <textarea class="form-control" name="message" rows="10" id="message-field" required=""></textarea>
-                </div>
-
-                <div class="col-md-12 text-center">
-                  <div class="loading">Loading</div>
-                  <div class="error-message"></div>
-                  <div class="sent-message">Your message has been sent. Thank you!</div>
-
-                  <button type="submit">Send Message</button>
-                </div>
-
-              </div>
-            </form>
-          </div><!-- End Contact Form -->
-
+          <div class="creds">
+            <div class="cred reveal">
+              <span class="cred-icon">🎓</span>
+              <div><h4>BS Computer Science</h4><p>University of Swat · 2018 – 2022</p></div>
+            </div>
+            <div class="cred reveal">
+              <span class="cred-icon">🏆</span>
+              <div><h4>University Top Achiever Award</h4><p>Recognised four consecutive times for outstanding academic performance.</p></div>
+            </div>
+            <div class="cred reveal">
+              <span class="cred-icon">🤗</span>
+              <div><h4>Hugging Face AI Agents Course</h4><p>2026</p></div>
+            </div>
+            <div class="cred reveal">
+              <span class="cred-icon">🎤</span>
+              <div><h4>The Art of Public Speaking</h4><p>LUMS · 2025</p></div>
+            </div>
+            <div class="cred reveal">
+              <span class="cred-icon">⚙️</span>
+              <div><h4>C# .NET Core</h4><p>KPSDP · Mar – Jun 2024</p></div>
+            </div>
+          </div>
         </div>
 
+        <div class="json-cv reveal" id="json-cv">
+          <div class="json-bar">
+            <span class="json-dots"><i></i><i></i><i></i></span>
+            <span class="json-file">resume.json</span>
+            <span class="json-badge">JSON Resume schema</span>
+            <div class="json-tabs" role="tablist" aria-label="JSON view mode">
+              <button class="json-tab active" data-view="tree" role="tab" aria-selected="true">Tree</button>
+              <button class="json-tab" data-view="raw" role="tab" aria-selected="false">Raw</button>
+            </div>
+            <div class="json-actions">
+              <button class="json-btn" id="jsonExpand" type="button">Expand all</button>
+              <button class="json-btn" id="jsonCopy" type="button">Copy</button>
+              <a class="json-btn primary" href="resume.json" download="Ismail_Khan_CV.json">Download .json</a>
+            </div>
+          </div>
+          <div class="json-body">
+            <div class="json-tree" id="jsonTree"><p class="muted">Loading resume.json…</p></div>
+            <pre class="json-raw" id="jsonRaw" hidden></pre>
+          </div>
+          <p class="json-foot">Machine-readable CV · <a href="resume.json" target="_blank" rel="noopener">/resume.json ↗</a> · works with any <a href="https://jsonresume.org" target="_blank" rel="noopener">JSON Resume</a> theme or ATS importer.</p>
+        </div>
       </div>
+    </section>
 
-    </section><!-- /Contact Section -->
-
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-wrap reveal">
+          <div class="contact-copy">
+            <span class="eyebrow">06 — Contact</span>
+            <h2>Let's build something <em>intelligent</em>.</h2>
+            <p class="muted">Hiring for AI or backend engineering, or have an agent idea that needs shipping? My inbox is open.</p>
+            <ul class="contact-list">
+              <li><span>Email</span><a href="mailto:352ismailkhan@gmail.com">352ismailkhan@gmail.com</a></li>
+              <li><span>Phone</span><a href="tel:+923446025352">+92 344 6025352</a></li>
+              <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/ismail-khan-244174208" target="_blank" rel="noopener">ismail-khan-244174208</a></li>
+              <li><span>GitHub</span><a href="https://github.com/352ismail" target="_blank" rel="noopener">352ismail</a></li>
+            </ul>
+          </div>
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="field"><input id="name-field" name="name" type="text" required placeholder=" " autocomplete="name"><label for="name-field">Your name</label></div>
+            <div class="field"><input id="email-field" name="email" type="email" required placeholder=" " autocomplete="email"><label for="email-field">Your email</label></div>
+            <div class="field"><input id="subject-field" name="subject" type="text" required placeholder=" "><label for="subject-field">Subject</label></div>
+            <div class="field"><textarea id="message-field" name="message" rows="5" required placeholder=" "></textarea><label for="message-field">Message</label></div>
+            <button class="btn btn-primary magnetic" type="submit" id="sendBtn">
+              <span class="send-label">Send message</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-6 16-3-7z"/></svg>
+            </button>
+            <p class="form-status" id="formStatus" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer id="footer" class="footer position-relative light-background">
-
-    <div class="container">
-      <div class="copyright text-center ">
-        <p>© <span>Copyright</span> <strong class="px-1 sitename">Ismail Khan</strong> <span>All Rights Reserved</span></p>
-      </div>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you've purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-        Designed by <a href="https://ismailkhandev.vercel.app/">Make with 💖</a> | Customized by <a href="https://ismailkhandev.vercel.app/">Ismail Khan</a>
-      </div>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> Ismail Khan · Built by hand, with a few agents watching.</span>
+      <a href="#top">Back to top ↑</a>
     </div>
-
   </footer>
 
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <!-- ============ SHOWREEL MODAL ============ -->
+  <div class="modal" id="reelModal" role="dialog" aria-modal="true" aria-label="Showreel" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box">
+      <button class="modal-close" data-close aria-label="Close showreel">✕</button>
+      <video id="reelVideo" src="assets/video/showreel.mp4" poster="assets/video/showreel-poster.jpg" controls playsinline preload="none"></video>
+    </div>
+  </div>
 
-  <!-- Preloader -->
-  <div id="preloader"></div>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <!-- <script src="assets/vendor/php-email-form/validate.js"></script> -->
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/typed.js/typed.umd.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-
-  <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
-
+  <script src="assets/js/app.js" defer></script>
 </body>
-
 </html>

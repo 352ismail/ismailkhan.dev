@@ -1,0 +1,131 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Ismail Khan",
+    "label": "AI Engineer | Backend Engineer",
+    "image": "https://ismailkhandev.vercel.app/assets/img/ismail-portrait.webp",
+    "email": "352ismailkhan@gmail.com",
+    "phone": "+92 344 6025352",
+    "url": "https://ismailkhandev.vercel.app",
+    "summary": "AI and Backend Engineer building AI agents, RAG-powered LLM applications and scalable backend services with Python, C#/.NET and SQL. Delivers multi-tenant platforms and production APIs from design to deployment, and leads engineering teams.",
+    "location": {
+      "city": "Islamabad",
+      "countryCode": "PK"
+    },
+    "profiles": [
+      { "network": "GitHub", "username": "352ismail", "url": "https://github.com/352ismail" },
+      { "network": "LinkedIn", "username": "ismail-khan-244174208", "url": "https://www.linkedin.com/in/ismail-khan-244174208" },
+      { "network": "X", "username": "IsmailK86802537", "url": "https://twitter.com/IsmailK86802537" }
+    ]
+  },
+  "work": [
+    {
+      "name": "Trail Five Technologies",
+      "position": "AI Engineer & Team Lead",
+      "location": "Islamabad, Pakistan",
+      "startDate": "2025",
+      "summary": "Lead an engineering team building multi-agent AI products on microservices.",
+      "highlights": [
+        "Lead an engineering team building multi-agent AI products on microservices; own architecture, design and code reviews.",
+        "Set up agent evals, tracing and guardrails (LLM-as-a-Judge, LangSmith, Langfuse) to measure changes before release.",
+        "Set up NetBird private networking and Nginx/Traefik reverse proxies for microservices communicating over RabbitMQ and gRPC.",
+        "Tender Automation Platform (troth.trailfive.com): architected a multi-tenant platform where parallel agents analyze large tender documents section by section, extract technical, financial and compliance requirements into validated Pydantic outputs, and a scoring engine rates win/rejection factors for go/no-go bid decisions.",
+        "Autonomous CRM & Software Factory (boldware.work): built agents that pick up board tasks, edit code and raise pull requests; connected agents to the codebase, task board and Git through MCP and tool calling; built an AST-based code knowledge graph that gives LLMs structured context and reduces token usage.",
+        "Trango Trip (trangotrip.com): built a multi-agent trip planner with LangChain and local LLMs on a FastAPI + PostgreSQL REST API, Google Maps scraping with Selenium and Playwright, review sentiment analysis and personalized place recommendations."
+      ]
+    },
+    {
+      "name": "Trail Five Technologies",
+      "position": "Full Stack Engineer (Mid-Level)",
+      "location": "Islamabad, Pakistan",
+      "startDate": "2023",
+      "endDate": "2024",
+      "highlights": [
+        "Symphon AI: built tenant-isolated AI workspaces in .NET Core with real-time LLM-powered assistants.",
+        "Developed an AI-and-rules \"Gatekeeper\" that validates and merges changes to a master prompt repository.",
+        "Built a RAG prompt-optimization loop over embedded company knowledge in a vector database to reduce hallucination.",
+        "Fine-tuned an Ollama-hosted model with QLoRA to score prompts, with role-specific instruction sets.",
+        "Orchestrated agent workflows (memory, tool selection, routing) with LangChain and LangGraph.",
+        "Integrated a payment gateway and WhatsApp notifications.",
+        "Brelli V2 (brelli.nl): front-end development and UI/UX enhancement — redesigned leasing, vehicle and document screens and wired them to ASP.NET Core APIs."
+      ]
+    },
+    {
+      "name": "Trail Five Technologies",
+      "position": "Junior .NET Backend Developer",
+      "location": "Islamabad, Pakistan",
+      "startDate": "2022",
+      "endDate": "2023",
+      "summary": "Brelli — Vehicle Leasing CRM, Netherlands (brelli.nl).",
+      "highlights": [
+        "Built REST APIs and microservices with ASP.NET Core (.NET 6/8), EF Core and SQL Server for leasing workflows.",
+        "Integrated SCRIVE digital signatures, DutchFinance and bank APIs.",
+        "Automated deal approvals and document generation, with role-based access for dealers, partners and customers.",
+        "Optimized SQL Server queries and refactored performance bottlenecks in an Agile team."
+      ]
+    },
+    {
+      "name": "Government College Madyan",
+      "position": ".NET Desktop Developer (Project)",
+      "location": "Swat, Pakistan",
+      "url": "https://github.com/352ismail/GC-Madyan-Swat-Project-",
+      "startDate": "2021",
+      "endDate": "2022",
+      "summary": "College Management System.",
+      "highlights": [
+        "Built a student project (.NET Framework 4, ADO.NET, MS SQL) that replaced the college's Excel-based results and records; the college used it in daily operations.",
+        "Covered exam management, GPA/CGPA calculation, registration, enrollment and a student clearance workflow.",
+        "Generated ID cards, exam forms, DMCs, results and transcripts with SAP Crystal Reports."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "University of Swat",
+      "area": "Computer Science",
+      "studyType": "Bachelor of Science (BSCS)",
+      "startDate": "2018-01",
+      "endDate": "2022-01"
+    }
+  ],
+  "awards": [
+    {
+      "title": "University Top Achiever Award",
+      "awarder": "University of Swat",
+      "summary": "Acknowledged four consecutive times for outstanding academic performance."
+    }
+  ],
+  "certificates": [
+    { "name": "AI Agents Course", "issuer": "Hugging Face", "date": "2026" },
+    { "name": "The Art of Public Speaking", "issuer": "LUMS", "date": "2025" },
+    { "name": "C# .NET Core", "issuer": "KPSDP", "date": "2024-03" }
+  ],
+  "skills": [
+    { "name": "Programming Languages", "keywords": ["Python (AsyncIO, Pydantic)", "C#", "SQL", "TypeScript", "JavaScript", "HTML", "CSS"] },
+    { "name": "Agentic AI", "keywords": ["LangGraph", "LangChain", "CrewAI", "AutoGen", "MCP", "Tool Calling", "n8n", "Hermes", "OpenClaw", "Custom Agents"] },
+    { "name": "Generative AI & RAG", "keywords": ["LLM APIs", "Prompt & Context Engineering", "Production RAG (Hybrid Search, Reranking)", "Pinecone", "Qdrant", "pgvector", "Embeddings", "Fine-Tuning (LoRA/QLoRA)"] },
+    { "name": "ML & NLP", "keywords": ["PyTorch", "Hugging Face", "NLP", "Sentiment Analysis"] },
+    { "name": "Evaluation & Security", "keywords": ["LLM-as-a-Judge", "Evals", "LangSmith", "Langfuse", "OpenTelemetry", "Guardrails", "Red-Teaming", "PII Redaction"] },
+    { "name": ".NET", "keywords": ["ASP.NET Core", "MVC", "Entity Framework Core", "LINQ", "ADO.NET", "SignalR", "SAP Crystal Reports"] },
+    { "name": "Backend & Data", "keywords": ["FastAPI", "REST APIs", "gRPC", "Microservices", "RabbitMQ", "CQRS", "Multi-Tenancy", "RBAC", "PostgreSQL", "MS SQL Server", "MySQL", "Redis"] },
+    { "name": "Automation & Scraping", "keywords": ["Selenium", "Playwright", "Web Scraping", "Workflow Automation"] },
+    { "name": "Practices", "keywords": ["Agile/Scrum", "SOLID Principles", "Clean Architecture", "Code Reviews", "Third-Party API Integration"] },
+    { "name": "Cloud & DevOps", "keywords": ["Docker", "Kubernetes", "CI/CD", "Nginx", "Traefik", "NetBird", "AWS (Bedrock, S3)", "GCP (Vertex AI)", "Azure AI", "Linux", "Git", "GitHub", "Jira"] }
+  ],
+  "languages": [
+    { "language": "English", "fluency": "Professional" },
+    { "language": "Urdu", "fluency": "Native" },
+    { "language": "Pashto", "fluency": "Native" }
+  ],
+  "projects": [
+    { "name": "Tender Automation Platform", "url": "https://troth.trailfive.com", "description": "Multi-tenant platform where parallel agents analyze tender documents and score win/rejection factors.", "keywords": ["Multi-agent", "Pydantic", "Multi-tenancy"] },
+    { "name": "Autonomous CRM & Software Factory", "url": "https://boldware.work", "description": "Agents pick up board tasks, edit code and raise pull requests via MCP.", "keywords": ["MCP", "Tool Calling", "AST code graph"] },
+    { "name": "Trango Trip", "url": "https://trangotrip.com", "description": "Multi-agent trip planner with scraping, sentiment analysis and recommendations.", "keywords": ["LangChain", "Local LLMs", "FastAPI", "PostgreSQL"] },
+    { "name": "WatsBit POS", "url": "https://github.com/352ismail/WatsBit_POS", "description": ".NET point-of-sale system with JWT-secured REST API and Razor Pages.", "keywords": [".NET", "JWT", "RBAC"] }
+  ],
+  "meta": {
+    "canonical": "https://ismailkhandev.vercel.app/resume.json",
+    "version": "v1.0.0",
+    "lastModified": "2026-12-22"
+  }
+}

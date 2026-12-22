@@ -1,0 +1,288 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#ff3b47;--red2:#c3121f;--dark:#120406;--ink:#0b0b0e;--cream:#f4efe6;--ok:#3ddc97;--ease:cubic-bezier(.2,.8,.2,1);--back:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000;font-family:"Space Grotesk",sans-serif;color:#fff}
+.stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#8a0f1b 0%,#3a060c 45%,#0c0204 100%)}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 2px,transparent 2px 4px);mix-blend-mode:overlay}
+.grain{position:absolute;inset:0;opacity:.08;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* ---------- scene system ---------- */
+.scene{position:absolute;inset:0;opacity:0;animation:scene var(--len) linear var(--at) both}
+@keyframes scene{0%{opacity:0}2%{opacity:1}96%{opacity:1}100%{opacity:0}}
+.a{animation:var(--k,up) var(--du,.9s) var(--ez,var(--ease)) calc(var(--at) + var(--dl,0s)) both}
+@keyframes up{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+@keyframes down{from{opacity:0;transform:translateY(-60px)}to{opacity:1;transform:none}}
+@keyframes left{from{opacity:0;transform:translateX(120px)}to{opacity:1;transform:none}}
+@keyframes right{from{opacity:0;transform:translateX(-120px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes zoomOut{from{opacity:0;transform:scale(1.6)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes rise{from{opacity:0;transform:translate(-50%,140px)}to{opacity:1;transform:translate(-50%,0)}}
+/* ---------- giant word ---------- */
+.giant{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 470px/1 Anton,sans-serif;letter-spacing:6px;white-space:nowrap;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.9)}
+.giant.fill{color:#fff;-webkit-text-stroke:0}
+.portrait{position:absolute;left:50%;bottom:0;height:900px;filter:drop-shadow(0 30px 50px rgba(0,0,0,.6))}
+.tag-top{position:absolute;left:0;right:0;text-align:center;top:120px;font:500 26px "JetBrains Mono";letter-spacing:8px;color:#fff;opacity:.9;white-space:nowrap}
+/* ---------- s2 intro card ---------- */
+.intro{position:absolute;right:120px;top:250px;width:620px}
+.intro small{font:500 30px "JetBrains Mono";color:#ffb3b8}
+.intro h1{font:400 120px/1 Anton;letter-spacing:2px;margin:6px 0 4px}
+.intro h2{font:600 36px "Space Grotesk";color:#fff;opacity:.9}
+.intro p{margin-top:24px;font:400 26px/1.5 "Space Grotesk";color:#f0d6d8}
+.statcol{position:absolute;left:120px;top:300px;display:grid;gap:22px}
+.stat{width:400px;padding:24px 30px;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px)}
+.stat b{font:400 86px/1 Anton;color:#fff}.stat b i{font-style:normal;color:var(--red)}
+.stat span{display:block;font:500 22px "Space Grotesk";color:#ffd9dc;margin-top:6px}
+/* ---------- s3 what I do ---------- */
+.wid{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:30px}
+.pill{display:inline-block;padding:14px 34px;border-radius:12px;background:var(--red);color:#fff;font:700 34px "JetBrains Mono";letter-spacing:4px;box-shadow:0 20px 50px rgba(255,59,71,.45)}
+.pill.light{background:#fff;color:var(--red2)}
+.wid h3{font:400 150px/1 Anton;letter-spacing:3px}
+.wid h3 span{color:transparent;-webkit-text-stroke:3px #fff}
+/* ---------- category grids ---------- */
+.cat{position:absolute;inset:0}
+.center{position:absolute;inset:0;display:grid;place-items:center;z-index:5}
+.grid{position:absolute;inset:90px 120px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:150px 120px}
+.panel{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(160deg,#1a0a0d,#0b0b0e);border:2px solid rgba(255,255,255,.14);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.panel::before{content:"";position:absolute;inset:0;opacity:.35;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:36px 36px}
+.panel .cap{position:absolute;left:24px;bottom:18px;font:600 24px "Space Grotesk";z-index:3}
+.panel .cap small{display:block;font:500 16px "JetBrains Mono";color:#ff9aa1}
+.loop{animation-delay:var(--at)!important}
+/* panel: tender */
+.doc{position:absolute;left:40px;top:34px;width:190px;height:230px;padding:18px;border-radius:10px;background:var(--cream);display:grid;gap:12px;align-content:start}
+.doc i{height:10px;border-radius:5px;background:#d6cfc0;position:relative;overflow:hidden}
+.doc i:nth-child(odd){width:78%}
+.doc i::after{content:"";position:absolute;inset:0;background:var(--red);transform-origin:left;animation:scan 3s var(--ease) infinite;animation-delay:calc(var(--at) + var(--i)*.25s)}
+@keyframes scan{0%{transform:scaleX(0)}40%,100%{transform:scaleX(1)}}
+.agents{position:absolute;left:270px;top:40px;display:grid;gap:14px}
+.agents b{padding:10px 18px;border-radius:12px;background:#17171d;border:2px solid rgba(255,255,255,.18);font:500 19px "JetBrains Mono"}
+.agents b::before{content:"● ";color:var(--ok)}
+.score{position:absolute;right:40px;top:40px;padding:14px 22px;border-radius:14px;background:var(--red);text-align:center}
+.score small{display:block;font:500 15px "JetBrains Mono"}.score strong{font:400 64px/1 Anton}
+/* panel: kanban */
+.board{position:absolute;left:30px;right:30px;top:30px;height:220px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.col{border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);padding:12px;display:grid;gap:10px;align-content:start}
+.col em{font:normal 16px "JetBrains Mono";color:#aaa}
+.card{height:44px;border-radius:9px;background:#22222b;border:1px solid rgba(255,255,255,.15)}
+.card.mv{background:linear-gradient(135deg,#3a1118,#5a1520);border-color:var(--red);animation:mv 4s var(--ease) infinite;animation-delay:var(--at)}
+@keyframes mv{0%,10%{transform:translateX(0)}35%,50%{transform:translateX(calc(100% + 40px))}75%,100%{transform:translateX(calc(200% + 80px))}}
+.toast{position:absolute;right:30px;top:250px;padding:10px 18px;border-radius:999px;background:rgba(61,220,151,.14);border:2px solid rgba(61,220,151,.5);color:var(--ok);font:500 18px "JetBrains Mono"}
+/* panel: route */
+.route{position:absolute;inset:30px 40px 60px;width:calc(100% - 80px);height:calc(100% - 90px)}
+.route path{fill:none;stroke:var(--red);stroke-width:5;stroke-dasharray:14 14;animation:dash 2s linear infinite;animation-delay:var(--at)}
+@keyframes dash{to{stroke-dashoffset:-112}}
+.pin{position:absolute;width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#ff8a3d;box-shadow:0 0 0 10px rgba(255,138,61,.2)}
+/* panel: terminal */
+.term{position:absolute;inset:26px;padding:18px 22px;border-radius:12px;background:#0d0d11;border:1px solid rgba(255,255,255,.12);font:500 19px/1.7 "JetBrains Mono";color:#bbb;white-space:pre}
+.term .k{color:var(--red)}.term .g{color:var(--ok)}.term .y{color:#ffd166}
+.term div{animation:fade .2s both;animation-delay:calc(var(--at) + var(--i)*.45s)}
+/* panel: vectors */
+.vec{position:absolute;inset:40px 60px 70px;display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
+.vec i{border-radius:8px;background:#26262f;animation:glow 2.4s ease-in-out infinite;animation-delay:calc(var(--at) + var(--i)*.17s)}
+@keyframes glow{50%{background:var(--red);box-shadow:0 0 22px var(--red)}}
+/* gatekeeper */
+.gk{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px}
+.gk .ring{width:150px;height:150px;border-radius:50%;border:8px solid rgba(61,220,151,.25);border-top-color:var(--ok);animation:spin 1.4s linear infinite;animation-delay:var(--at)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gk b{font:600 26px "JetBrains Mono";color:var(--ok)}
+/* chart */
+.chart{position:absolute;inset:30px 40px 70px;width:calc(100% - 80px);height:calc(100% - 100px)}
+.chart path{fill:none;stroke:var(--red);stroke-width:5;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.5s var(--ease) both;animation-delay:calc(var(--at) + .6s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* chat */
+.bub{position:absolute;height:46px;border-radius:24px;background:#26262f;border:1px solid rgba(255,255,255,.15);animation:pop .5s var(--back) both;animation-delay:calc(var(--at) + var(--i)*.7s)}
+.bub.me{background:var(--red);border-color:var(--red)}
+/* flow */
+.flow{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;padding-bottom:40px}
+.flow b{padding:14px 18px;border-radius:12px;border:2px solid rgba(255,255,255,.2);background:#17171d;font:500 21px "JetBrains Mono";animation:hl 3.2s infinite;animation-delay:calc(var(--at) + var(--i)*.8s)}
+.flow i{width:26px;height:3px;background:rgba(255,255,255,.3)}
+@keyframes hl{0%,30%{border-color:var(--red);box-shadow:0 0 26px -4px var(--red);color:#fff}31%,100%{}}
+/* endpoints */
+.eps{position:absolute;inset:34px 40px;display:grid;gap:12px;align-content:start;font:500 20px "JetBrains Mono"}
+.eps div{display:flex;gap:14px;align-items:center;animation:right .5s var(--ease) both;animation-delay:calc(var(--at) + var(--i)*.3s)}
+.eps em{font-style:normal;width:74px;text-align:center;padding:4px 0;border-radius:6px;font-weight:700;font-size:16px}
+.get{background:rgba(61,220,151,.18);color:var(--ok)}.post{background:rgba(255,209,102,.18);color:#ffd166}.put{background:rgba(120,170,255,.18);color:#8ab4ff}
+/* gpa */
+.gpa{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding-bottom:40px}
+.gpa small{font:500 22px "JetBrains Mono";color:#aaa}.gpa b{font:400 130px/1 Anton;color:var(--red)}
+/* receipt */
+.rc{position:absolute;left:50%;top:30px;width:190px;padding:20px;margin-left:-95px;border-radius:8px 8px 0 0;background:var(--cream);display:grid;gap:12px;animation:print 3s var(--ease) both;animation-delay:calc(var(--at) + .5s)}
+.rc i{height:9px;border-radius:5px;background:#d6cfc0}.rc b{font:700 20px "JetBrains Mono";color:#222}
+@keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+/* ---------- stack wall ---------- */
+.wall{position:absolute;inset:120px 140px;display:flex;flex-wrap:wrap;gap:22px;align-content:center;justify-content:center}
+.wall span{padding:16px 28px;border-radius:999px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);font:600 34px "Space Grotesk";animation:pop .55s var(--back) both;animation-delay:calc(var(--at) + var(--i)*.07s)}
+.wall span.hot{background:var(--red);border-color:var(--red)}
+.walltitle{position:absolute;left:0;right:0;top:70px;text-align:center}
+/* ---------- end card ---------- */
+.end-left{position:absolute;left:130px;top:230px;width:900px}
+.end-left h2{font:400 150px/.95 Anton;letter-spacing:2px}
+.end-left h2 span{color:transparent;-webkit-text-stroke:3px #fff}
+.end-left ul{list-style:none;margin-top:44px;display:grid;gap:14px;font:500 32px "JetBrains Mono"}
+.end-left li b{display:inline-block;width:46px;color:var(--red)}
+.endportrait{position:absolute;right:120px;bottom:0;height:880px;filter:drop-shadow(0 30px 50px rgba(0,0,0,.6))}
+.endbar{position:absolute;left:0;right:0;bottom:0;height:16px;background:var(--red);transform-origin:left}
+.bars{position:absolute;inset:0;pointer-events:none}
+.bars i{position:absolute;left:0;width:100%;background:var(--red)}
+</style></head>
+<body>
+<div class="stage">
+
+  <!-- S1 intro: 0 – 4.6s -->
+  <section class="scene" style="--at:0s;--len:4.6s">
+    <div class="tag-top a" style="--dl:.9s">AI ENGINEER &nbsp;·&nbsp; BACKEND ENGINEER &nbsp;·&nbsp; TEAM LEAD</div>
+    <div class="giant"><span class="a" style="display:block;--k:zoomOut;--du:1.2s;--dl:.1s">PORTFOLIO</span></div>
+    <img class="portrait a" src="PORTRAIT" style="--k:rise;--du:1.2s;--dl:.5s;transform:translateX(-50%)">
+  </section>
+
+  <!-- S2 who: 4.4 – 10s -->
+  <section class="scene" style="--at:4.4s;--len:5.8s">
+    <div class="giant" style="opacity:.16;transform:translate(-50%,-50%)">PORTFOLIO</div>
+    <img class="portrait a" src="PORTRAIT" style="--k:fade;--du:.4s;transform:translateX(-50%);height:860px">
+    <div class="statcol">
+      <div class="stat a" style="--k:right;--dl:.5s"><b>4<i>+</i></b><span>Years shipping production software</span></div>
+      <div class="stat a" style="--k:right;--dl:.75s"><b>6<i>+</i></b><span>Products delivered end to end</span></div>
+      <div class="stat a" style="--k:right;--dl:1s"><b>LEAD</b><span>Engineering team · multi-agent AI</span></div>
+    </div>
+    <div class="intro">
+      <small class="a" style="--k:left;--dl:.3s">Hi, I'm</small>
+      <h1 class="a" style="--k:left;--dl:.45s">ISMAIL KHAN</h1>
+      <h2 class="a" style="--k:left;--dl:.6s">AI Engineer &amp; Team Lead</h2>
+      <p class="a" style="--k:left;--dl:.8s">I build AI agents, RAG-powered LLM apps and scalable backends with Python, C#/.NET and SQL — from design to deployment.</p>
+    </div>
+  </section>
+
+  <!-- S3 what I do: 10 – 13.4s -->
+  <section class="scene" style="--at:10s;--len:3.4s">
+    <div class="wid">
+      <span class="pill light a" style="--k:pop;--ez:var(--back)">WHAT I DO</span>
+      <h3 class="a" style="--dl:.3s">MULTI-AGENT <span>AI</span></h3>
+      <h3 class="a" style="--dl:.5s"><span>PRODUCTION</span> RAG</h3>
+      <h3 class="a" style="--dl:.7s">SCALABLE <span>BACKENDS</span></h3>
+    </div>
+  </section>
+
+  <!-- S4 agentic: 13.2 – 20s -->
+  <section class="scene cat" style="--at:13.2s;--len:6.8s">
+    <div class="grid">
+      <div class="panel a" style="--k:right;--dl:.1s">
+        <div class="doc"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i></div>
+        <div class="agents"><b>technical</b><b>financial</b><b>compliance</b></div>
+        <div class="score"><small>WIN SCORE</small><strong>82%</strong></div>
+        <div class="cap"><small>troth.trailfive.com</small>Tender Automation Platform</div>
+      </div>
+      <div class="panel a" style="--k:left;--dl:.25s">
+        <div class="board"><div class="col"><em>To do</em><i class="card mv"></i><i class="card"></i></div><div class="col"><em>Agent</em><i class="card"></i></div><div class="col"><em>PR</em><i class="card"></i></div></div>
+        <div class="toast">✓ PR #142 opened by agent</div>
+        <div class="cap"><small>boldware.work</small>Autonomous Software Factory</div>
+      </div>
+      <div class="panel a" style="--k:right;--dl:.4s">
+        <svg class="route" viewBox="0 0 600 200" preserveAspectRatio="none"><path d="M10 180 C 120 10, 220 190, 330 70 S 520 40, 590 20"/></svg>
+        <span class="pin" style="left:44px;bottom:84px"></span><span class="pin" style="left:52%;top:90px"></span><span class="pin" style="right:44px;top:36px"></span>
+        <div class="cap"><small>trangotrip.com</small>Multi-Agent Trip Planner</div>
+      </div>
+      <div class="panel a" style="--k:left;--dl:.55s">
+        <div class="term"><div style="--i:1"><span class="k">▸ planner   </span> split into 14 sections</div><div style="--i:2"><span class="y">◆ retriever </span> hybrid search · reranked</div><div style="--i:3"><span class="k">▸ coder     </span> patch generated</div><div style="--i:4"><span class="g">✓ evals     </span> LLM-as-judge 9.1/10</div><div style="--i:5"><span class="g">✓ git (MCP) </span> PR opened</div></div>
+      </div>
+    </div>
+    <div class="center"><span class="pill a" style="--k:pop;--ez:var(--back)">MULTI-AGENT AI</span></div>
+  </section>
+
+  <!-- S5 RAG: 19.8 – 25.8s -->
+  <section class="scene cat" style="--at:19.8s;--len:6s">
+    <div class="grid">
+      <div class="panel a" style="--k:down;--dl:.1s">
+        <div class="vec"><i style="--i:0"></i><i style="--i:5"></i><i style="--i:2"></i><i style="--i:9"></i><i style="--i:4"></i><i style="--i:1"></i><i style="--i:7"></i><i style="--i:3"></i><i style="--i:8"></i><i style="--i:6"></i><i style="--i:11"></i><i style="--i:2"></i><i style="--i:10"></i><i style="--i:4"></i><i style="--i:0"></i><i style="--i:5"></i><i style="--i:3"></i><i style="--i:9"></i><i style="--i:1"></i><i style="--i:6"></i><i style="--i:8"></i><i style="--i:2"></i><i style="--i:7"></i><i style="--i:4"></i></div>
+        <div class="cap"><small>Qdrant · pgvector · Pinecone</small>Embeddings &amp; Hybrid Search</div>
+      </div>
+      <div class="panel a" style="--k:down;--dl:.25s">
+        <div class="gk"><div class="ring"></div><b>GATEKEEPER ✓ merged</b></div>
+        <div class="cap"><small>Symphon AI</small>AI + rules prompt review</div>
+      </div>
+      <div class="panel a" style="--k:up;--dl:.4s">
+        <svg class="chart" viewBox="0 0 600 200" preserveAspectRatio="none"><path d="M0 20 C 60 30, 90 90, 150 110 S 260 150, 330 160 S 480 178, 600 182"/></svg>
+        <div class="cap"><small>Ollama · LoRA / QLoRA</small>Fine-tuned prompt scorer</div>
+      </div>
+      <div class="panel a" style="--k:up;--dl:.55s">
+        <span class="bub" style="--i:1;left:30px;top:34px;width:56%"></span>
+        <span class="bub me" style="--i:2;right:30px;top:100px;width:46%"></span>
+        <span class="bub" style="--i:3;left:30px;top:166px;width:64%"></span>
+        <div class="cap"><small>Multi-tenant workspaces</small>Real-time LLM assistants</div>
+      </div>
+    </div>
+    <div class="center"><span class="pill a" style="--k:pop;--ez:var(--back)">RAG &amp; LLM PLATFORMS</span></div>
+  </section>
+
+  <!-- S6 backend: 25.6 – 31.6s -->
+  <section class="scene cat" style="--at:25.6s;--len:6s">
+    <div class="grid">
+      <div class="panel a" style="--k:right;--dl:.1s">
+        <div class="flow"><b style="--i:0">Deal</b><i></i><b style="--i:1">Approve</b><i></i><b style="--i:2">Sign</b><i></i><b style="--i:3">Docs</b></div>
+        <div class="cap"><small>brelli.nl · SCRIVE · DutchFinance</small>Vehicle Leasing CRM</div>
+      </div>
+      <div class="panel a" style="--k:left;--dl:.25s">
+        <div class="eps">
+          <div style="--i:1"><em class="get">GET</em>/api/deals/{id}</div>
+          <div style="--i:2"><em class="post">POST</em>/api/deals/approve</div>
+          <div style="--i:3"><em class="put">PUT</em>/api/vehicles/{id}</div>
+          <div style="--i:4"><em class="post">POST</em>/api/documents/sign</div>
+        </div>
+        <div class="cap"><small>.NET 8 · EF Core · SQL Server</small>ASP.NET Core APIs</div>
+      </div>
+      <div class="panel a" style="--k:right;--dl:.4s">
+        <div class="gpa"><small>CGPA</small><b>3.84</b></div>
+        <div class="cap"><small>.NET · ADO.NET · Crystal Reports</small>College Management System</div>
+      </div>
+      <div class="panel a" style="--k:left;--dl:.55s">
+        <div class="rc"><i></i><i></i><i style="width:70%"></i><i></i><b>TOTAL</b></div>
+        <div class="cap"><small>JWT · Razor Pages · RBAC</small>WatsBit POS</div>
+      </div>
+    </div>
+    <div class="center"><span class="pill a" style="--k:pop;--ez:var(--back)">.NET &amp; BACKEND</span></div>
+  </section>
+
+  <!-- S7 stack: 31.4 – 35.6s -->
+  <section class="scene" style="--at:31.4s;--len:4.2s">
+    <div class="walltitle"><span class="pill light a" style="--k:pop;--ez:var(--back)">THE STACK</span></div>
+    <div class="wall">
+      <span class="hot" style="--i:0">LangGraph</span><span style="--i:1">LangChain</span><span style="--i:2">CrewAI</span><span class="hot" style="--i:3">MCP</span><span style="--i:4">AutoGen</span><span style="--i:5">Python</span><span class="hot" style="--i:6">C# / .NET</span><span style="--i:7">FastAPI</span><span style="--i:8">ASP.NET Core</span><span style="--i:9">Qdrant</span><span style="--i:10">pgvector</span><span class="hot" style="--i:11">RAG</span><span style="--i:12">QLoRA</span><span style="--i:13">Langfuse</span><span style="--i:14">PostgreSQL</span><span style="--i:15">SQL Server</span><span style="--i:16">RabbitMQ</span><span style="--i:17">gRPC</span><span class="hot" style="--i:18">Docker</span><span style="--i:19">Kubernetes</span><span style="--i:20">AWS Bedrock</span><span style="--i:21">Vertex AI</span>
+    </div>
+  </section>
+
+  <!-- S8 end: 35.4 – 41s -->
+  <section class="scene" style="--at:35.4s;--len:5.8s;animation-name:sceneEnd">
+    <img class="endportrait a" src="PORTRAIT" style="--k:left;--du:1s">
+    <div class="end-left">
+      <h2 class="a" style="--dl:.2s">LET'S BUILD</h2>
+      <h2 class="a" style="--dl:.35s"><span>SOMETHING</span></h2>
+      <h2 class="a" style="--dl:.5s">INTELLIGENT.</h2>
+      <ul>
+        <li class="a" style="--k:right;--dl:.9s"><b>↗</b>ismailkhandev.vercel.app</li>
+        <li class="a" style="--k:right;--dl:1.05s"><b>@</b>352ismailkhan@gmail.com</li>
+        <li class="a" style="--k:right;--dl:1.2s"><b>⌘</b>github.com/352ismail</li>
+      </ul>
+    </div>
+    <div class="endbar a" style="--k:grow;--du:1.4s;--dl:.6s"></div>
+  </section>
+
+  <!-- transition bars between scenes -->
+  <div class="bars" id="bars"></div>
+  <div class="grain"></div>
+</div>
+<style>
+@keyframes sceneEnd{0%{opacity:0}3%{opacity:1}100%{opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes bar{0%{transform:translateX(-101%)}45%,55%{transform:translateX(0)}100%{transform:translateX(101%)}}
+</style>
+<script>
+  // red wipe transitions at scene boundaries
+  const cuts=[4.4,10,13.2,19.8,25.6,31.4,35.4];
+  const bars=document.getElementById('bars');
+  cuts.forEach(t=>{for(let k=0;k<4;k++){const i=document.createElement('i');i.style.cssText=`top:${k*25}%;height:25.5%;transform:translateX(-101%);animation:bar .7s cubic-bezier(.7,0,.3,1) ${t-0.35+k*0.05}s both;${k%2?'background:#fff':''}`;bars.appendChild(i);}});
+  window.seek=(t)=>{document.getAnimations().forEach(a=>{a.pause();a.currentTime=t*1000;});};
+  window.DURATION=41;
+</script>
+</body></html>
